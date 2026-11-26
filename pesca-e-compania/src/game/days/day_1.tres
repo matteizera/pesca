@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DayObjective" format=3]
+
+[ext_resource type="Script" path="res://src/game/day_objective.gd" id="1_objective"]
+
+[resource]
+script = ExtResource("1_objective")
+description = "Pesque 2 peixes"
+fish_required = 2
+after_hour = -1.0

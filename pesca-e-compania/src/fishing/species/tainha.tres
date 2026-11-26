@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FishSpecies" format=3]
+
+[ext_resource type="Script" path="res://src/fishing/fish_species.gd" id="1_species"]
+
+[resource]
+script = ExtResource("1_species")
+id = &"tainha"
+display_name = "Tainha"
+description = "Comum nestas águas. Escorregadia."
+rarity_weight = 5.0
+weight_range_kg = Vector2(0.4, 1.5)
+strength = 0.2
+pull_frequency = 0.7
+lunge_chance = 0.05
+stamina = 0.8
+is_anomaly = false

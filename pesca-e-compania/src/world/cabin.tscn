@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://src/world/psx/materials/wood.tres" id="1_wood"]
+[ext_resource type="Material" path="res://src/world/psx/materials/wood_dark.tres" id="2_wood_dark"]
+[ext_resource type="Material" path="res://src/world/psx/materials/fabric.tres" id="3_fabric"]
+[ext_resource type="Material" path="res://src/world/psx/materials/paint_white.tres" id="4_paper"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="5_door"]
+[ext_resource type="Script" path="res://src/world/interactable.gd" id="6_interactable"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = ExtResource("2_wood_dark")
+size = Vector3(0.95, 2, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(0.95, 2, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_use"]
+size = Vector3(1, 2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bed_use"]
+size = Vector3(1.1, 0.8, 2.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_journal_use"]
+size = Vector3(0.5, 0.3, 0.5)
+
+[node name="Cabin" type="Node3D"]
+
+[node name="Walls" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Outer" type="CSGBox3D" parent="Walls"]
+position = Vector3(0, 1.3, 0)
+size = Vector3(5, 2.6, 4)
+material = ExtResource("1_wood")
+
+[node name="Inner" type="CSGBox3D" parent="Walls"]
+position = Vector3(0, 1.2, 0)
+operation = 2
+size = Vector3(4.6, 2.6, 3.6)
+material = ExtResource("1_wood")
+
+[node name="DoorHole" type="CSGBox3D" parent="Walls"]
+position = Vector3(0, 0.95, 2)
+operation = 2
+size = Vector3(1, 2.1, 0.6)
+material = ExtResource("1_wood")
+
+[node name="WindowHole" type="CSGBox3D" parent="Walls"]
+position = Vector3(2.5, 1.5, 0)
+operation = 2
+size = Vector3(0.6, 0.7, 1)
+material = ExtResource("1_wood")
+
+[node name="Roof" type="CSGBox3D" parent="Walls"]
+position = Vector3(0, 2.7, 0)
+size = Vector3(5.6, 0.2, 4.6)
+material = ExtResource("2_wood_dark")
+
+[node name="Floor" type="CSGBox3D" parent="Walls"]
+position = Vector3(0, 0.01, 0)
+size = Vector3(4.6, 0.02, 3.6)
+material = ExtResource("2_wood_dark")
+
+[node name="Bed" type="CSGBox3D" parent="."]
+position = Vector3(1.75, 0.25, -0.75)
+use_collision = true
+size = Vector3(0.9, 0.5, 1.9)
+material = ExtResource("3_fabric")
+
+[node name="Interactable" type="Area3D" parent="Bed"]
+script = ExtResource("6_interactable")
+prompt = "Dormir"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/Interactable"]
+shape = SubResource("BoxShape3D_bed_use")
+
+[node name="Table" type="CSGBox3D" parent="."]
+position = Vector3(-1.6, 0.4, -1.3)
+use_collision = true
+size = Vector3(1.1, 0.8, 0.7)
+material = ExtResource("2_wood_dark")
+
+[node name="Journal" type="CSGBox3D" parent="Table"]
+position = Vector3(0, 0.43, 0)
+size = Vector3(0.3, 0.06, 0.22)
+material = ExtResource("4_paper")
+
+[node name="Interactable" type="Area3D" parent="Table/Journal"]
+script = ExtResource("6_interactable")
+prompt = "Ler diário"
+message = "As páginas estão em branco."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table/Journal/Interactable"]
+shape = SubResource("BoxShape3D_journal_use")
+
+[node name="DoorHinge" type="Node3D" parent="."]
+position = Vector3(-0.5, 0, 1.9)
+script = ExtResource("5_door")
+
+[node name="DoorBody" type="AnimatableBody3D" parent="DoorHinge"]
+position = Vector3(0.5, 1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="DoorHinge/DoorBody"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorHinge/DoorBody"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Interactable" type="Area3D" parent="DoorHinge/DoorBody"]
+script = ExtResource("6_interactable")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorHinge/DoorBody/Interactable"]
+shape = SubResource("BoxShape3D_door_use")
+
+[node name="WakePoint" type="Marker3D" parent="."]
+position = Vector3(0.5, 0.05, -0.5)
+rotation_degrees = Vector3(0, 180, 0)

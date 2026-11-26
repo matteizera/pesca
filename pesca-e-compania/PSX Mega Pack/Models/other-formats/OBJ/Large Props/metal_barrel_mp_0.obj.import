@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dd2tibq16np6x"
+path="res://.godot/imported/metal_barrel_mp_0.obj-ae4df411511f7b3ef1f2c2ba74650e8e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/metal_barrel_mp_0.obj-ae4df411511f7b3ef1f2c2ba74650e8e.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Large Props/metal_barrel_mp_0.obj"
+dest_files=["res://.godot/imported/metal_barrel_mp_0.obj-ae4df411511f7b3ef1f2c2ba74650e8e.mesh", "res://.godot/imported/metal_barrel_mp_0.obj-ae4df411511f7b3ef1f2c2ba74650e8e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

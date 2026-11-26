@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cf5v67wmwlqea"
+path="res://.godot/imported/lamp_5_on.obj-3b20a2337cc874fdd55e744f04314f0e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lamp_5_on.obj-3b20a2337cc874fdd55e744f04314f0e.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Lighting/lamp_5_on.obj"
+dest_files=["res://.godot/imported/lamp_5_on.obj-3b20a2337cc874fdd55e744f04314f0e.mesh", "res://.godot/imported/lamp_5_on.obj-3b20a2337cc874fdd55e744f04314f0e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

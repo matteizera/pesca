@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cspkhttu5cmas"
+path="res://.godot/imported/toy_brick_1_1.obj-120eafd6b5c59db4739a7d57059d3e4a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/toy_brick_1_1.obj-120eafd6b5c59db4739a7d57059d3e4a.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Small Props/toy_brick_1_1.obj"
+dest_files=["res://.godot/imported/toy_brick_1_1.obj-120eafd6b5c59db4739a7d57059d3e4a.mesh", "res://.godot/imported/toy_brick_1_1.obj-120eafd6b5c59db4739a7d57059d3e4a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

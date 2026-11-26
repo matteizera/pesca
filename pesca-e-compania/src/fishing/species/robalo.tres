@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FishSpecies" format=3]
+
+[ext_resource type="Script" path="res://src/fishing/fish_species.gd" id="1_species"]
+
+[resource]
+script = ExtResource("1_species")
+id = &"robalo"
+display_name = "Robalo"
+description = "Briga bastante para o tamanho."
+rarity_weight = 3.0
+weight_range_kg = Vector2(1.0, 4.0)
+strength = 0.35
+pull_frequency = 1.0
+lunge_chance = 0.15
+stamina = 1.0
+is_anomaly = false

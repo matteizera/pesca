@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d7580hdc7eab"
+path="res://.godot/imported/healing_potion_mp_2.obj-790477f36eadfce89f0ef149c64c0aba.mesh"
+
+[deps]
+
+files=["res://.godot/imported/healing_potion_mp_2.obj-790477f36eadfce89f0ef149c64c0aba.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Items & Weapons/healing_potion_mp_2.obj"
+dest_files=["res://.godot/imported/healing_potion_mp_2.obj-790477f36eadfce89f0ef149c64c0aba.mesh", "res://.godot/imported/healing_potion_mp_2.obj-790477f36eadfce89f0ef149c64c0aba.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

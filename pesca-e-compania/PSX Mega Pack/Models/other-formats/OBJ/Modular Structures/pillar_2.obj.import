@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dbi0i1v7w37v3"
+path="res://.godot/imported/pillar_2.obj-f1a3b2b67ea5024bd774f4bdba6f2f77.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pillar_2.obj-f1a3b2b67ea5024bd774f4bdba6f2f77.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Modular Structures/pillar_2.obj"
+dest_files=["res://.godot/imported/pillar_2.obj-f1a3b2b67ea5024bd774f4bdba6f2f77.mesh", "res://.godot/imported/pillar_2.obj-f1a3b2b67ea5024bd774f4bdba6f2f77.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

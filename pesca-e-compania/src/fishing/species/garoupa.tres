@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FishSpecies" format=3]
+
+[ext_resource type="Script" path="res://src/fishing/fish_species.gd" id="1_species"]
+
+[resource]
+script = ExtResource("1_species")
+id = &"garoupa"
+display_name = "Garoupa"
+description = "Pesada. Puxa para o fundo."
+rarity_weight = 1.5
+weight_range_kg = Vector2(3.0, 9.0)
+strength = 0.5
+pull_frequency = 0.6
+lunge_chance = 0.2
+stamina = 1.4
+is_anomaly = false

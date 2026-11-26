@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://src/world/island.tscn" id="2_island"]
+[ext_resource type="Shader" path="res://src/world/psx/psx_post.gdshader" id="4_psx_post"]
+[ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/pause_menu.tscn" id="6_pause"]
+[ext_resource type="Script" path="res://src/game/day_cycle.gd" id="7_day_cycle"]
+[ext_resource type="Script" path="res://src/game/day_objective.gd" id="8_objective"]
+[ext_resource type="Resource" path="res://src/game/days/day_1.tres" id="9_day_1"]
+[ext_resource type="Resource" path="res://src/game/days/day_2.tres" id="10_day_2"]
+[ext_resource type="Resource" path="res://src/game/days/day_3.tres" id="11_day_3"]
+
+[sub_resource type="Environment" id="Environment_fog"]
+background_mode = 1
+background_color = Color(0.32, 0.35, 0.38, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.47, 0.5, 1)
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_light_color = Color(0.32, 0.35, 0.38, 1)
+fog_density = 0.04
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_post"]
+shader = ExtResource("4_psx_post")
+shader_parameter/color_levels = 32.0
+shader_parameter/dither_strength = 1.0
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fog")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, 30, 0)
+light_energy = 0.8
+
+[node name="Island" parent="." instance=ExtResource("2_island")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(-3, 1.05, 7)
+
+[node name="DayCycle" type="Node" parent="." node_paths=PackedStringArray("environment", "sun", "player", "bed", "wake_point")]
+script = ExtResource("7_day_cycle")
+environment = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")
+player = NodePath("../Player")
+bed = NodePath("../Island/Cabin/Bed/Interactable")
+wake_point = NodePath("../Island/Cabin/WakePoint")
+objectives = Array[ExtResource("8_objective")]([ExtResource("9_day_1"), ExtResource("10_day_2"), ExtResource("11_day_3")])
+
+[node name="PostProcess" type="CanvasLayer" parent="."]
+
+[node name="PSXFilter" type="ColorRect" parent="PostProcess"]
+material = SubResource("ShaderMaterial_post")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player", "day_cycle") instance=ExtResource("5_hud")]
+player = NodePath("../Player")
+day_cycle = NodePath("../DayCycle")
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_pause")]
+player = NodePath("../Player")

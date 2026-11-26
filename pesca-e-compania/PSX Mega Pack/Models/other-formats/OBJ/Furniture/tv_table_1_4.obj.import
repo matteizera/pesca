@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d2d75hiu3r3wc"
+path="res://.godot/imported/tv_table_1_4.obj-4d63db6442efe8970ec2a57a501138dd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tv_table_1_4.obj-4d63db6442efe8970ec2a57a501138dd.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Furniture/tv_table_1_4.obj"
+dest_files=["res://.godot/imported/tv_table_1_4.obj-4d63db6442efe8970ec2a57a501138dd.mesh", "res://.godot/imported/tv_table_1_4.obj-4d63db6442efe8970ec2a57a501138dd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

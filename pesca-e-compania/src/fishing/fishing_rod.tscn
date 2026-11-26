@@ -1,0 +1,118 @@
+[gd_scene format=4 uid="uid://old4b28jpnur"]
+
+[ext_resource type="Script" uid="uid://cfm3d8wj7yrn4" path="res://src/fishing/fishing_rod.gd" id="1_rod"]
+[ext_resource type="Material" path="res://src/world/psx/materials/wood_dark.tres" id="2_wood_dark"]
+[ext_resource type="Material" path="res://src/world/psx/materials/rock.tres" id="3_metal"]
+[ext_resource type="Material" path="res://src/world/psx/materials/paint_white.tres" id="5_white"]
+[ext_resource type="Resource" path="res://src/fishing/species/tainha.tres" id="6_tainha"]
+[ext_resource type="Resource" path="res://src/fishing/species/robalo.tres" id="7_robalo"]
+[ext_resource type="Resource" path="res://src/fishing/species/garoupa.tres" id="8_garoupa"]
+[ext_resource type="Resource" path="res://src/fishing/species/peixe_palido.tres" id="9_palido"]
+[ext_resource type="Script" uid="uid://b1g4yotrd7o86" path="res://src/fishing/fish_species.gd" id="10_species"]
+[ext_resource type="Script" uid="uid://iakvtj364g6q" path="res://addons/deformablemesh/dm_deformable_mesh.gd" id="11_deformable"]
+[ext_resource type="Script" uid="uid://c0qauxqxaunnv" path="res://addons/deformablemesh/dm_std_deformer.gd" id="12_std_deformer"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_debb7"]
+_surfaces = [{
+"aabb": AABB(-0.018, -0.7, -0.018, 0.036, 1.4, 0.036),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIA+AAAAAAAAAACJiAg9AACAPomICD0AAAA/AAAAAAAAAD+JiAg9AABAPwAAAAAAAEA/iYgIPQAAgD8AAAAAAACAP4mICD0AAAAAiYiIPQAAgD6JiIg9AAAAP4mIiD0AAEA/iYiIPQAAgD+JiIg9AAAAAM3MzD0AAIA+zczMPQAAAD/NzMw9AABAP83MzD0AAIA/zczMPQAAAACJiAg+AACAPomICD4AAAA/iYgIPgAAQD+JiAg+AACAP4mICD4AAAAAq6oqPgAAgD6rqio+AAAAP6uqKj4AAEA/q6oqPgAAgD+rqio+AAAAAM3MTD4AAIA+zcxMPgAAAD/NzEw+AABAP83MTD4AAIA/zcxMPgAAAADv7m4+AACAPu/ubj4AAAA/7+5uPgAAQD/v7m4+AACAP+/ubj4AAAAAiYiIPgAAgD6JiIg+AAAAP4mIiD4AAEA/iYiIPgAAgD+JiIg+AAAAAJqZmT4AAIA+mpmZPgAAAD+amZk+AABAP5qZmT4AAIA/mpmZPgAAAACrqqo+AACAPquqqj4AAAA/q6qqPgAAQD+rqqo+AACAP6uqqj4AAAAAvLu7PgAAgD68u7s+AAAAP7y7uz4AAEA/vLu7PgAAgD+8u7s+AAAAAM3MzD4AAIA+zczMPgAAAD/NzMw+AABAP83MzD4AAIA/zczMPgAAAADe3d0+AACAPt7d3T4AAAA/3t3dPgAAQD/e3d0+AACAP97d3T4AAAAA7+7uPgAAgD7v7u4+AAAAP+/u7j4AAEA/7+7uPgAAgD/v7u4+AAAAAAAAAD8AAIA+AAAAPwAAAD8AAAA/AABAPwAAAD8AAIA/AAAAPwAAgD4AAEA/AAAAPwAAQD8AAIA+AACAPwAAgD4AAAA/AAAAAAAAQD8AAEA/AABAPwAAQD8AAAA/AACAPwAAQD8AAEA/AACAPwAAAD8AAEA/"),
+"format": 34359742487,
+"index_count": 384,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAQAEAAMABAAFAAMABAAGAAUABgAHAAUABgAIAAcACAAJAAcAAgADAAoAAwALAAoAAwAFAAsABQAMAAsABQAHAAwABwANAAwABwAJAA0ACQAOAA0ACgALAA8ACwAQAA8ACwAMABAADAARABAADAANABEADQASABEADQAOABIADgATABIADwAQABQAEAAVABQAEAARABUAEQAWABUAEQASABYAEgAXABYAEgATABcAEwAYABcAFAAVABkAFQAaABkAFQAWABoAFgAbABoAFgAXABsAFwAcABsAFwAYABwAGAAdABwAGQAaAB4AGgAfAB4AGgAbAB8AGwAgAB8AGwAcACAAHAAhACAAHAAdACEAHQAiACEAHgAfACMAHwAkACMAHwAgACQAIAAlACQAIAAhACUAIQAmACUAIQAiACYAIgAnACYAIwAkACgAJAApACgAJAAlACkAJQAqACkAJQAmACoAJgArACoAJgAnACsAJwAsACsAKAApAC0AKQAuAC0AKQAqAC4AKgAvAC4AKgArAC8AKwAwAC8AKwAsADAALAAxADAALQAuADIALgAzADIALgAvADMALwA0ADMALwAwADQAMAA1ADQAMAAxADUAMQA2ADUAMgAzADcAMwA4ADcAMwA0ADgANAA5ADgANAA1ADkANQA6ADkANQA2ADoANgA7ADoANwA4ADwAOAA9ADwAOAA5AD0AOQA+AD0AOQA6AD4AOgA/AD4AOgA7AD8AOwBAAD8APAA9AEEAPQBCAEEAPQA+AEIAPgBDAEIAPgA/AEMAPwBEAEMAPwBAAEQAQABFAEQAQQBCAEYAQgBHAEYAQgBDAEcAQwBIAEcAQwBEAEgARABJAEgARABFAEkARQBKAEkARgBHAEsARwBMAEsARwBIAEwASABNAEwASABJAE0ASQBOAE0ASQBKAE4ASgBPAE4AUABRAFIAUABTAFEAUABUAFMAUABSAFQAVQBWAFcAVQBXAFgAVQBYAFkAVQBZAFYA"),
+"material": ExtResource("2_wood_dark"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 90,
+"vertex_data": PackedByteArray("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")
+}]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rod"]
+material = ExtResource("2_wood_dark")
+top_radius = 0.006
+bottom_radius = 0.018
+height = 1.4
+radial_segments = 4
+rings = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_reel"]
+material = ExtResource("3_metal")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.04
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bobber"]
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(1, 0.35, 0.1, 1)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_bobber_top"]
+material = SubResource("StandardMaterial3D_bobber")
+radius = 0.06
+height = 0.12
+radial_segments = 6
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bobber_base"]
+material = ExtResource("5_white")
+top_radius = 0.05
+bottom_radius = 0.02
+height = 0.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_line"]
+shading_mode = 0
+albedo_color = Color(0.75, 0.75, 0.7, 1)
+
+[node name="FishingRod" type="Node3D" unique_id=1342647697]
+script = ExtResource("1_rod")
+species_pool = Array[ExtResource("10_species")]([ExtResource("6_tainha"), ExtResource("7_robalo"), ExtResource("8_garoupa"), ExtResource("9_palido")])
+bend_min_degrees = 60.0
+bend_max_degrees = 90.0
+
+[node name="Model" type="Node3D" parent="." unique_id=2063181689]
+transform = Transform3D(0.99026805, 0.12052745, -0.069586545, 0, 0.49999997, 0.86602545, 0.1391731, -0.85759735, 0.495134, 0.22, -0.22, -0.3)
+
+[node name="Pole" type="MeshInstance3D" parent="Model" unique_id=435841684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_debb7")
+script = ExtResource("11_deformable")
+original_mesh = SubResource("CylinderMesh_rod")
+
+[node name="Bend" type="MeshInstance3D" parent="Model" unique_id=1638764843]
+script = ExtResource("12_std_deformer")
+second_axis = 2
+bending_angle = 0
+show_debug_mesh = false
+
+[node name="Reel" type="MeshInstance3D" parent="Model" unique_id=887171518]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.15, 0.04)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_reel")
+
+[node name="Tip" type="Marker3D" parent="Model" unique_id=830257833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+
+[node name="Bobber" type="Node3D" parent="." unique_id=1849884130]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+top_level = true
+visible = false
+
+[node name="Top" type="MeshInstance3D" parent="Bobber" unique_id=218452314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_bobber_top")
+
+[node name="Base" type="MeshInstance3D" parent="Bobber" unique_id=825422779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_bobber_base")
+
+[node name="Line" type="MeshInstance3D" parent="." unique_id=321547121]
+top_level = true
+material_override = SubResource("StandardMaterial3D_line")
+cast_shadow = 0

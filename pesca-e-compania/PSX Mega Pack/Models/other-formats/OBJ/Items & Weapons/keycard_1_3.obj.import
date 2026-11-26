@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bleo45l7qaucx"
+path="res://.godot/imported/keycard_1_3.obj-a25c6cc6f24ef084ff305b4fbba59f5f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/keycard_1_3.obj-a25c6cc6f24ef084ff305b4fbba59f5f.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Items & Weapons/keycard_1_3.obj"
+dest_files=["res://.godot/imported/keycard_1_3.obj-a25c6cc6f24ef084ff305b4fbba59f5f.mesh", "res://.godot/imported/keycard_1_3.obj-a25c6cc6f24ef084ff305b4fbba59f5f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

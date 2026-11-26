@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://wcim6rwghy4p"
+path="res://.godot/imported/walkie_talkie_1.obj-dd22921535e1e9f93a1c2e26061ba2ed.mesh"
+
+[deps]
+
+files=["res://.godot/imported/walkie_talkie_1.obj-dd22921535e1e9f93a1c2e26061ba2ed.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Items & Weapons/walkie_talkie_1.obj"
+dest_files=["res://.godot/imported/walkie_talkie_1.obj-dd22921535e1e9f93a1c2e26061ba2ed.mesh", "res://.godot/imported/walkie_talkie_1.obj-dd22921535e1e9f93a1c2e26061ba2ed.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

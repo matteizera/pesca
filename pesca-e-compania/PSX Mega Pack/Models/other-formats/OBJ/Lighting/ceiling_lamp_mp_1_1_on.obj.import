@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c2oubli1120lq"
+path="res://.godot/imported/ceiling_lamp_mp_1_1_on.obj-9dcf5ebb33f3802641bab14a974b622e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ceiling_lamp_mp_1_1_on.obj-9dcf5ebb33f3802641bab14a974b622e.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Lighting/ceiling_lamp_mp_1_1_on.obj"
+dest_files=["res://.godot/imported/ceiling_lamp_mp_1_1_on.obj-9dcf5ebb33f3802641bab14a974b622e.mesh", "res://.godot/imported/ceiling_lamp_mp_1_1_on.obj-9dcf5ebb33f3802641bab14a974b622e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

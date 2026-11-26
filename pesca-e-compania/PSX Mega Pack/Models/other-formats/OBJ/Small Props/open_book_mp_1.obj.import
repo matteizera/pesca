@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bx0117vh6147r"
+path="res://.godot/imported/open_book_mp_1.obj-56cd3bcb9cc3369b1f33b5b33543d678.mesh"
+
+[deps]
+
+files=["res://.godot/imported/open_book_mp_1.obj-56cd3bcb9cc3369b1f33b5b33543d678.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Small Props/open_book_mp_1.obj"
+dest_files=["res://.godot/imported/open_book_mp_1.obj-56cd3bcb9cc3369b1f33b5b33543d678.mesh", "res://.godot/imported/open_book_mp_1.obj-56cd3bcb9cc3369b1f33b5b33543d678.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

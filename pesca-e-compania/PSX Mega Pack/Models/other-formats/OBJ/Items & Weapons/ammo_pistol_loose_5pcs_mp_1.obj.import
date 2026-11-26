@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d4j6pllju8l1m"
+path="res://.godot/imported/ammo_pistol_loose_5pcs_mp_1.obj-e1bb1457af0848f0a432e27bd3a5e738.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ammo_pistol_loose_5pcs_mp_1.obj-e1bb1457af0848f0a432e27bd3a5e738.mesh"]
+
+source_file="res://PSX Mega Pack/Models/other-formats/OBJ/Items & Weapons/ammo_pistol_loose_5pcs_mp_1.obj"
+dest_files=["res://.godot/imported/ammo_pistol_loose_5pcs_mp_1.obj-e1bb1457af0848f0a432e27bd3a5e738.mesh", "res://.godot/imported/ammo_pistol_loose_5pcs_mp_1.obj-e1bb1457af0848f0a432e27bd3a5e738.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

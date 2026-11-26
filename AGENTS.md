@@ -2,8 +2,8 @@
 
 ## Stack & Arquitetura
 - **Engine:** Godot 4.7.2 (GDScript tipado estaticamente sempre que possível).
-- **Estrutura de Pastas:** Tudo em `src/`, organizado por funcionalidade (`src/player/`, `src/enemies/`, `src/combat/`, `src/world/`, `src/ui/`, `src/game/`). Valores de design em `src/data/*_tuning.gd` + `.tres`. Testes/validadores em `tests/`.
-- **Controle de Versão:** Git. Nunca faça commits sem autorização explícita.
+- **Estrutura de Pastas:** Tudo em `src/`, organizado por funcionalidade (`src/player/`, `src/enemies/`, `src/combat/`, `src/world/`, `src/ui/`, `src/game/`). Testes/validadores em `tests/`.
+- **Controle de Versão:** Git. Nunca faça commits sem autorização explícita. Nunca seja o co-autor.
 
 
 ## Fluxo de Trabalho
