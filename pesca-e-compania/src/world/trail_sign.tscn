@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://src/world/psx/psx_lit.gdshader" id="1_psx"]
+[ext_resource type="Texture2D" path="res://PSX Mega Pack/Textures/wood_3.png" id="2_wood"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aged_planks"]
+shader = ExtResource("1_psx")
+shader_parameter/albedo_texture = ExtResource("2_wood")
+shader_parameter/albedo_color = Color(1.69, 1.57, 1.48, 1)
+shader_parameter/affine_strength = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = SubResource("ShaderMaterial_aged_planks")
+size = Vector3(0.18, 2.24, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_post"]
+size = Vector3(0.18, 2.24, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plank"]
+material = SubResource("ShaderMaterial_aged_planks")
+size = Vector3(2.51, 0.40, 0.20)
+
+[node name="TrailSign" type="StaticBody3D"]
+
+[node name="Post" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.06, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.06, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="Farol" type="MeshInstance3D" parent="."]
+position = Vector3(-0.13, 1.92, 0)
+mesh = SubResource("BoxMesh_plank")
+
+[node name="Front" type="Label3D" parent="Farol"]
+position = Vector3(0, 0, 0.115)
+pixel_size = 0.011
+double_sided = false
+texture_filter = 1
+modulate = Color(0.96, 0.85, 0.66, 1)
+outline_modulate = Color(0.13, 0.09, 0.06, 1)
+text = "← FAROL"
+font_size = 39
+outline_size = 4
+
+[node name="Back" type="Label3D" parent="Farol"]
+position = Vector3(0, 0, -0.115)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.011
+double_sided = false
+texture_filter = 1
+modulate = Color(0.96, 0.85, 0.66, 1)
+outline_modulate = Color(0.13, 0.09, 0.06, 1)
+text = "FAROL →"
+font_size = 39
+outline_size = 4
+
+[node name="Bunker" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.49, 0)
+mesh = SubResource("BoxMesh_plank")
+
+[node name="Front" type="Label3D" parent="Bunker"]
+position = Vector3(0, 0, 0.115)
+pixel_size = 0.011
+double_sided = false
+texture_filter = 1
+modulate = Color(0.96, 0.85, 0.66, 1)
+outline_modulate = Color(0.13, 0.09, 0.06, 1)
+text = "↑ BUNKER"
+font_size = 39
+outline_size = 4
+
+[node name="Back" type="Label3D" parent="Bunker"]
+position = Vector3(0, 0, -0.115)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.011
+double_sided = false
+texture_filter = 1
+modulate = Color(0.96, 0.85, 0.66, 1)
+outline_modulate = Color(0.13, 0.09, 0.06, 1)
+text = "↓ BUNKER"
+font_size = 39
+outline_size = 4
+
+[node name="Pier" type="MeshInstance3D" parent="."]
+position = Vector3(0.13, 1.06, 0)
+mesh = SubResource("BoxMesh_plank")
+
+[node name="Front" type="Label3D" parent="Pier"]
+position = Vector3(0, 0, 0.115)
+pixel_size = 0.011
+double_sided = false
+texture_filter = 1
+modulate = Color(0.96, 0.85, 0.66, 1)
+outline_modulate = Color(0.13, 0.09, 0.06, 1)
+text = "PÍER →"
+font_size = 39
+outline_size = 4
+
+[node name="Back" type="Label3D" parent="Pier"]
+position = Vector3(0, 0, -0.115)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.011
+double_sided = false
+texture_filter = 1
+modulate = Color(0.96, 0.85, 0.66, 1)
+outline_modulate = Color(0.13, 0.09, 0.06, 1)
+text = "← PÍER"
+font_size = 39
+outline_size = 4

@@ -1,0 +1,634 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://src/world/psx/psx_lit.gdshader" id="psx"]
+[ext_resource type="Texture2D" path="res://PSX Mega Pack/Textures/concrete_1.png" id="concrete_1"]
+[ext_resource type="Texture2D" path="res://PSX Mega Pack/Textures/wood_painted_white_mp_1.png" id="wood_painted_white_mp_1"]
+[ext_resource type="Texture2D" path="res://PSX Mega Pack/Textures/wood_4.png" id="wood_4"]
+[ext_resource type="Texture2D" path="res://PSX Mega Pack/Textures/floor_2_tiles.png" id="floor_2_tiles"]
+[ext_resource type="Texture2D" path="res://PSX Mega Pack/Textures/wall_5.png" id="wall_5"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Modular Structures/door_1_loose.glb" id="FisherDoor"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Modular Structures/door_3_loose.glb" id="LooseDoor"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Lighting/lamp_5_off.glb" id="OldSconce"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Large Props/wooden_crate_4.glb" id="FishCrate"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Large Props/wooden_crate_1.glb" id="SupplyCrate"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Large Props/metal_barrel_mp_1.glb" id="MetalBarrel"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Furniture/chair_mp_1.glb" id="OldChair"]
+[ext_resource type="PackedScene" path="res://PSX Mega Pack/Models/GLB (recommended)/Furniture/dinner_table_1.glb" id="OldTable"]
+
+[sub_resource type="ShaderMaterial" id="RoughMasonry"]
+shader = ExtResource("psx")
+shader_parameter/snap_resolution = 0.0
+shader_parameter/affine_strength = 0.0
+shader_parameter/albedo_color = Color(1.63, 1.52, 1.3, 1)
+shader_parameter/albedo_texture = ExtResource("concrete_1")
+shader_parameter/uv_scale = Vector2(2.7, 1.5)
+
+[sub_resource type="ShaderMaterial" id="SaltPlaster"]
+shader = ExtResource("psx")
+shader_parameter/snap_resolution = 0.0
+shader_parameter/affine_strength = 0.0
+shader_parameter/albedo_color = Color(2.53, 2.39, 1.93, 1)
+shader_parameter/albedo_texture = ExtResource("concrete_1")
+shader_parameter/uv_scale = Vector2(3.6, 1.75)
+
+[sub_resource type="ShaderMaterial" id="BlueBoards"]
+shader = ExtResource("psx")
+shader_parameter/snap_resolution = 0.0
+shader_parameter/affine_strength = 0.0
+shader_parameter/albedo_color = Color(1.7, 2.07, 2.42, 1)
+shader_parameter/albedo_texture = ExtResource("wood_painted_white_mp_1")
+shader_parameter/uv_scale = Vector2(3.6, 1.55)
+
+[sub_resource type="ShaderMaterial" id="DarkBoards"]
+shader = ExtResource("psx")
+shader_parameter/snap_resolution = 0.0
+shader_parameter/affine_strength = 0.0
+shader_parameter/albedo_color = Color(1.54, 1.24, 0.88, 1)
+shader_parameter/albedo_texture = ExtResource("wood_4")
+shader_parameter/uv_scale = Vector2(2.4, 1.05)
+
+[sub_resource type="ShaderMaterial" id="FadedTerracotta"]
+shader = ExtResource("psx")
+shader_parameter/albedo_color = Color(2.48, 1.12, 0.63, 1)
+shader_parameter/albedo_texture = ExtResource("floor_2_tiles")
+shader_parameter/uv_scale = Vector2(2.45, 3.5)
+
+[sub_resource type="ShaderMaterial" id="CorrugatedRoof"]
+shader = ExtResource("psx")
+shader_parameter/albedo_color = Color(1.93, 1.29, 0.87, 1)
+shader_parameter/albedo_texture = ExtResource("wall_5")
+shader_parameter/uv_scale = Vector2(1.75, 3.2)
+
+[sub_resource type="ShaderMaterial" id="WoodTrim"]
+shader = ExtResource("psx")
+shader_parameter/albedo_color = Color(0.41, 0.3, 0.18, 1)
+
+[sub_resource type="ShaderMaterial" id="FadedBluePaint"]
+shader = ExtResource("psx")
+shader_parameter/albedo_color = Color(0.28, 0.37, 0.38, 1)
+
+[sub_resource type="ShaderMaterial" id="DarkGlass"]
+shader = ExtResource("psx")
+shader_parameter/albedo_color = Color(0.089, 0.119, 0.134, 1)
+
+[sub_resource type="BoxMesh" id="Board"]
+size = Vector3(1, 1, 1)
+material = SubResource("WoodTrim")
+
+[sub_resource type="PrismMesh" id="Gable"]
+size = Vector3(1, 1, 1)
+material = SubResource("SaltPlaster")
+
+[sub_resource type="CylinderMesh" id="WellRing"]
+top_radius = 0.91
+bottom_radius = 0.97
+height = 0.68
+radial_segments = 11
+rings = 0
+material = SubResource("RoughMasonry")
+
+[sub_resource type="CylinderMesh" id="WellMouth"]
+top_radius = 0.79
+bottom_radius = 0.79
+height = 0.025
+radial_segments = 11
+rings = 0
+material = SubResource("DarkGlass")
+
+[sub_resource type="TorusMesh" id="WellRim"]
+inner_radius = 0.70
+outer_radius = 1.01
+rings = 11
+ring_segments = 5
+material = SubResource("RoughMasonry")
+
+[sub_resource type="CylinderShape3D" id="WellShape"]
+height = 0.69
+radius = 0.94
+
+[sub_resource type="BoxShape3D" id="FisherCottageShape"]
+size = Vector3(7.344, 3.4574, 5.712)
+
+[sub_resource type="BoxShape3D" id="AbandonedDoorShape"]
+size = Vector3(1.12, 2.31, 0.12)
+
+[sub_resource type="BoxShape3D" id="OldTableShape"]
+size = Vector3(1.55, 0.87, 0.91)
+
+[sub_resource type="BoxShape3D" id="OldCrateShape"]
+size = Vector3(0.94, 0.48, 0.69)
+
+[sub_resource type="BoxShape3D" id="StorehouseShape"]
+size = Vector3(5.848, 2.8084, 4.828)
+
+[sub_resource type="BoxShape3D" id="FenceShape"]
+size = Vector3(2.67, 0.91, 0.18)
+
+[node name="Village" type="Node3D"]
+
+[node name="FisherCottage" type="Node3D" parent="."]
+position = Vector3(12, 0, 2)
+rotation_degrees = Vector3(0, -91, 0)
+
+[node name="Walls" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.6579, 0)
+scale = Vector3(7.344, 3.4338, 5.712)
+material_override = SubResource("SaltPlaster")
+
+[node name="WallsBody" type="StaticBody3D" parent="FisherCottage"]
+
+[node name="FisherCottageCollision" type="CollisionShape3D" parent="FisherCottage/WallsBody"]
+position = Vector3(0, 1.6461, 0)
+shape = SubResource("FisherCottageShape")
+
+[node name="StoneBase" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(0, 0.12, 0)
+scale = Vector3(7.4664, 0.28, 5.8344)
+material_override = SubResource("RoughMasonry")
+
+[node name="Gable" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Gable")
+position = Vector3(0, 4.10758, 0)
+scale = Vector3(7.344, 1.6284, 5.712)
+material_override = SubResource("SaltPlaster")
+
+[node name="RoofLeft" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.0128, 4.189, 0)
+rotation_degrees = Vector3(0, 0, 22.02416)
+scale = Vector3(4.44887, 0.15, 6.392)
+material_override = SubResource("FadedTerracotta")
+
+[node name="RoofRight" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.0128, 4.189, 0)
+rotation_degrees = Vector3(0, 0, -22.02416)
+scale = Vector3(4.44887, 0.15, 6.392)
+material_override = SubResource("FadedTerracotta")
+
+[node name="RoofRidge" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(0, 5.0504, 0)
+scale = Vector3(0.16, 0.13, 6.46)
+material_override = SubResource("WoodTrim")
+
+[node name="Door" parent="FisherCottage" instance=ExtResource("FisherDoor")]
+position = Vector3(0.01, 0, 2.916)
+scale = Vector3(1.056, 1.078, 1)
+
+[node name="FrontWindowFrame" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.7, 2.876)
+scale = Vector3(1.17, 1.22, 0.13)
+material_override = SubResource("FadedBluePaint")
+
+[node name="FrontWindowGlass" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.7, 2.95)
+scale = Vector3(0.98, 1.02, 0.04)
+material_override = SubResource("DarkGlass")
+
+[node name="FrontWindowVerticalBar" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.7, 2.982)
+scale = Vector3(0.065, 1.02, 0.032)
+material_override = SubResource("FadedBluePaint")
+
+[node name="FrontWindowHorizontalBar" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.7, 2.982)
+scale = Vector3(0.98, 0.065, 0.032)
+material_override = SubResource("FadedBluePaint")
+
+[node name="FrontWindowSill" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.09, 2.901)
+scale = Vector3(1.32, 0.12, 0.23)
+material_override = SubResource("WoodTrim")
+
+[node name="KitchenWindowFrame" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.45, 1.7, 2.876)
+scale = Vector3(1.17, 1.22, 0.13)
+material_override = SubResource("FadedBluePaint")
+
+[node name="KitchenWindowGlass" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.45, 1.7, 2.95)
+scale = Vector3(0.98, 1.02, 0.04)
+material_override = SubResource("DarkGlass")
+
+[node name="KitchenWindowVerticalBar" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.45, 1.7, 2.982)
+scale = Vector3(0.065, 1.02, 0.032)
+material_override = SubResource("FadedBluePaint")
+
+[node name="KitchenWindowHorizontalBar" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.45, 1.7, 2.982)
+scale = Vector3(0.98, 0.065, 0.032)
+material_override = SubResource("FadedBluePaint")
+
+[node name="KitchenWindowSill" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.45, 1.09, 2.901)
+scale = Vector3(1.32, 0.12, 0.23)
+material_override = SubResource("WoodTrim")
+
+[node name="UnlitPorchLamp" parent="FisherCottage" instance=ExtResource("OldSconce")]
+position = Vector3(-0.33, 2.54, 2.886)
+
+[node name="DoorFrameLeft" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-1.11, 1.15, 2.886)
+scale = Vector3(0.13, 2.35, 0.12)
+material_override = SubResource("WoodTrim")
+
+[node name="DoorFrameRight" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(0.11, 1.15, 2.886)
+scale = Vector3(0.13, 2.35, 0.12)
+material_override = SubResource("WoodTrim")
+
+[node name="DoorFrameTop" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-0.5, 2.3, 2.886)
+scale = Vector3(1.35, 0.12, 0.13)
+material_override = SubResource("WoodTrim")
+
+[node name="StoneChimney" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-1.7136, 4.43, -1.3192)
+scale = Vector3(0.63, 1.7, 0.62)
+material_override = SubResource("RoughMasonry")
+
+[node name="ChimneyCap" type="MeshInstance3D" parent="FisherCottage"]
+mesh = SubResource("Board")
+position = Vector3(-1.7136, 5.31, -1.3192)
+scale = Vector3(0.78, 0.17, 0.77)
+material_override = SubResource("RoughMasonry")
+
+[node name="FishCrates" parent="FisherCottage" instance=ExtResource("FishCrate")]
+position = Vector3(2.22, 0, 3.45)
+rotation_degrees = Vector3(0, -12, 0)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="AbandonedCottage" type="Node3D" parent="."]
+position = Vector3(12, 0, 13)
+rotation_degrees = Vector3(0, -146, 0)
+
+[node name="Walls" type="CSGCombiner3D" parent="AbandonedCottage"]
+use_collision = true
+
+[node name="Left" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(0.18, 3.19, 6.25)
+material = SubResource("RoughMasonry")
+position = Vector3(-3.52, 1.57, 0)
+
+[node name="Right" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(0.18, 3.19, 6.25)
+material = SubResource("RoughMasonry")
+position = Vector3(3.52, 1.57, 0)
+
+[node name="Back" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(6.98, 3.19, 0.18)
+material = SubResource("RoughMasonry")
+position = Vector3(0, 1.57, -2.992)
+
+[node name="FrontLeft" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(2.806, 3.19, 0.18)
+material = SubResource("RoughMasonry")
+position = Vector3(-2.083, 1.57, 2.992)
+
+[node name="FrontRight" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(2.806, 3.19, 0.18)
+material = SubResource("RoughMasonry")
+position = Vector3(2.083, 1.57, 2.992)
+
+[node name="Lintel" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(1.36, 0.765, 0.18)
+material = SubResource("RoughMasonry")
+position = Vector3(0, 2.7825, 2.992)
+
+[node name="Floor" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(7.3712, 0.13, 6.2288)
+material = SubResource("DarkBoards")
+position = Vector3(0, 0.065, 0)
+
+[node name="Ceiling" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(7.3712, 0.09, 6.2696)
+material = SubResource("DarkBoards")
+position = Vector3(0, 3.1152, 0)
+
+[node name="PorchStep" type="CSGBox3D" parent="AbandonedCottage/Walls"]
+size = Vector3(1.85, 0.14, 0.94)
+material = SubResource("RoughMasonry")
+position = Vector3(0, 0.001, 3.545)
+rotation_degrees = Vector3(7.3, 0, 0)
+
+[node name="Gable" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Gable")
+position = Vector3(0, 3.88456, 0)
+scale = Vector3(7.3712, 1.6048, 6.2832)
+material_override = SubResource("RoughMasonry")
+
+[node name="RoofLeft" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(-2.0196, 3.9648, 0)
+rotation_degrees = Vector3(0, 0, 21.66857)
+scale = Vector3(4.4528, 0.15, 6.9632)
+material_override = SubResource("FadedTerracotta")
+
+[node name="RoofRight" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.0196, 3.9648, 0)
+rotation_degrees = Vector3(0, 0, -21.66857)
+scale = Vector3(4.4528, 0.15, 6.9632)
+material_override = SubResource("FadedTerracotta")
+
+[node name="RoofRidge" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(0, 4.8144, 0)
+scale = Vector3(0.16, 0.13, 7.0312)
+material_override = SubResource("WoodTrim")
+
+[node name="DoorFrameLeft" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(-0.68, 1.2545, 3.022)
+scale = Vector3(0.13, 2.315, 0.19)
+material_override = SubResource("WoodTrim")
+
+[node name="DoorFrameRight" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(0.68, 1.2545, 3.022)
+scale = Vector3(0.13, 2.315, 0.19)
+material_override = SubResource("WoodTrim")
+
+[node name="DoorFrameTop" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(0, 2.462, 3.022)
+scale = Vector3(1.49, 0.12, 0.19)
+material_override = SubResource("WoodTrim")
+
+[node name="BoardedWindowFrame" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.63, 3.092)
+scale = Vector3(1.17, 1.22, 0.13)
+material_override = SubResource("FadedBluePaint")
+
+[node name="BoardedWindowGlass" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.63, 3.166)
+scale = Vector3(0.98, 1.02, 0.04)
+material_override = SubResource("DarkGlass")
+
+[node name="BoardedWindowVerticalBar" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.63, 3.198)
+scale = Vector3(0.065, 1.02, 0.032)
+material_override = SubResource("FadedBluePaint")
+
+[node name="BoardedWindowHorizontalBar" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.63, 3.198)
+scale = Vector3(0.98, 0.065, 0.032)
+material_override = SubResource("FadedBluePaint")
+
+[node name="BoardedWindowSill" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.02, 3.117)
+scale = Vector3(1.32, 0.12, 0.23)
+material_override = SubResource("WoodTrim")
+
+[node name="WindowBoardUpper" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.71, 3.272)
+rotation_degrees = Vector3(0, 0, 13)
+scale = Vector3(1.17, 0.21, 0.06)
+material_override = SubResource("DarkBoards")
+
+[node name="WindowBoardLower" type="MeshInstance3D" parent="AbandonedCottage"]
+mesh = SubResource("Board")
+position = Vector3(2.02, 1.35, 3.282)
+rotation_degrees = Vector3(0, 0, -9)
+scale = Vector3(1.18, 0.19, 0.06)
+material_override = SubResource("DarkBoards")
+
+[node name="DoorHinge" type="StaticBody3D" parent="AbandonedCottage"]
+position = Vector3(0.6, 0.124, 2.982)
+rotation_degrees = Vector3(0, -102, 0)
+
+[node name="AjarDoor" parent="AbandonedCottage/DoorHinge" instance=ExtResource("LooseDoor")]
+scale = Vector3(1.12, 1.1, 1)
+
+[node name="AbandonedDoorCollision" type="CollisionShape3D" parent="AbandonedCottage/DoorHinge"]
+position = Vector3(-0.56, 1.155, 0.04)
+shape = SubResource("AbandonedDoorShape")
+
+[node name="OldTable" parent="AbandonedCottage" instance=ExtResource("OldTable")]
+position = Vector3(-2.27, 0.13, -1.87)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(0.91, 1, 0.83)
+
+[node name="OverturnedChair" parent="AbandonedCottage" instance=ExtResource("OldChair")]
+position = Vector3(-2.27, 0.352, -0.91)
+rotation_degrees = Vector3(7, 14, 84)
+
+[node name="OldCrate" parent="AbandonedCottage" instance=ExtResource("SupplyCrate")]
+position = Vector3(2.36, 0.131, -2.02)
+rotation_degrees = Vector3(0, 24, 0)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Furniture" type="StaticBody3D" parent="AbandonedCottage"]
+
+[node name="OldTableCollision" type="CollisionShape3D" parent="AbandonedCottage/Furniture"]
+position = Vector3(-2.27, 0.557, -1.87)
+shape = SubResource("OldTableShape")
+
+[node name="OldCrateCollision" type="CollisionShape3D" parent="AbandonedCottage/Furniture"]
+position = Vector3(2.36, 0.369, -2.02)
+shape = SubResource("OldCrateShape")
+
+[node name="Storehouse" type="Node3D" parent="."]
+position = Vector3(0, 0, 16)
+rotation_degrees = Vector3(0, 164, 0)
+
+[node name="Walls" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.3334, 0)
+scale = Vector3(5.848, 2.7848, 4.828)
+material_override = SubResource("BlueBoards")
+
+[node name="WallsBody" type="StaticBody3D" parent="Storehouse"]
+
+[node name="StorehouseCollision" type="CollisionShape3D" parent="Storehouse/WallsBody"]
+position = Vector3(0, 1.3216, 0)
+shape = SubResource("StorehouseShape")
+
+[node name="StoneBase" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(0, 0.12, 0)
+scale = Vector3(5.9704, 0.28, 4.9504)
+material_override = SubResource("RoughMasonry")
+
+[node name="LeanToRoof" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(0, 2.891, 0)
+rotation_degrees = Vector3(6.51653, 0, 0)
+scale = Vector3(6.6368, 0.1652, 5.576)
+material_override = SubResource("CorrugatedRoof")
+
+[node name="Door" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.145, 2.449)
+scale = Vector3(1.7, 2.26, 0.11)
+material_override = SubResource("DarkBoards")
+
+[node name="DoorBracing" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.23, 2.519)
+rotation_degrees = Vector3(0, 0, -22)
+scale = Vector3(1.89, 0.16, 0.11)
+material_override = SubResource("WoodTrim")
+
+[node name="DoorSill" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(0, 0.095, 2.529)
+scale = Vector3(1.96, 0.14, 0.25)
+material_override = SubResource("RoughMasonry")
+
+[node name="Vent" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.78, 2.459)
+scale = Vector3(0.66, 0.42, 0.12)
+material_override = SubResource("WoodTrim")
+
+[node name="VentDark" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.78, 2.529)
+scale = Vector3(0.55, 0.31, 0.05)
+material_override = SubResource("DarkGlass")
+
+[node name="VentSlat1" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.69, 2.569)
+scale = Vector3(0.55, 0.025, 0.035)
+material_override = SubResource("FadedBluePaint")
+
+[node name="VentSlat2" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.78, 2.569)
+scale = Vector3(0.55, 0.025, 0.035)
+material_override = SubResource("FadedBluePaint")
+
+[node name="VentSlat3" type="MeshInstance3D" parent="Storehouse"]
+mesh = SubResource("Board")
+position = Vector3(1.94, 1.87, 2.569)
+scale = Vector3(0.55, 0.025, 0.035)
+material_override = SubResource("FadedBluePaint")
+
+[node name="Barrel" parent="Storehouse" instance=ExtResource("MetalBarrel")]
+position = Vector3(-2.19, 0, 3.12)
+rotation_degrees = Vector3(0, 27, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="Crates" parent="Storehouse" instance=ExtResource("FishCrate")]
+position = Vector3(2.15, 0, 3.12)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="SmallCrate" parent="Storehouse" instance=ExtResource("SupplyCrate")]
+position = Vector3(2.96, 0, 3.13)
+rotation_degrees = Vector3(0, 49, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="Well" type="StaticBody3D" parent="."]
+position = Vector3(4.4, 0, 5.6)
+
+[node name="StoneRing" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("WellRing")
+position = Vector3(0, 0.32, 0)
+
+[node name="DarkWellMouth" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("WellMouth")
+position = Vector3(0, 0.672, 0)
+
+[node name="Rim" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("WellRim")
+position = Vector3(0, 0.69, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Well"]
+position = Vector3(0, 0.345, 0)
+shape = SubResource("WellShape")
+
+[node name="PostLeft" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("Board")
+position = Vector3(-0.64, 0.94, 0)
+scale = Vector3(0.14, 1.89, 0.16)
+material_override = SubResource("DarkBoards")
+
+[node name="PostRight" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("Board")
+position = Vector3(0.64, 0.94, 0)
+scale = Vector3(0.14, 1.89, 0.16)
+material_override = SubResource("DarkBoards")
+
+[node name="Crossbeam" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.83, 0)
+scale = Vector3(1.53, 0.14, 0.18)
+material_override = SubResource("WoodTrim")
+
+[node name="Winch" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.52, 0)
+scale = Vector3(1.32, 0.1, 0.1)
+material_override = SubResource("WoodTrim")
+
+[node name="Rope" type="MeshInstance3D" parent="Well"]
+mesh = SubResource("Board")
+position = Vector3(0, 1.1, 0)
+scale = Vector3(0.036, 0.82, 0.036)
+material_override = SubResource("WoodTrim")
+
+[node name="OldFence" type="StaticBody3D" parent="."]
+position = Vector3(15, 0, 19.4)
+rotation_degrees = Vector3(0, -5, 0)
+
+[node name="Post1" type="MeshInstance3D" parent="OldFence"]
+mesh = SubResource("Board")
+position = Vector3(-1.24, 0.43, 0)
+scale = Vector3(0.14, 0.99, 0.17)
+material_override = SubResource("DarkBoards")
+
+[node name="Post2" type="MeshInstance3D" parent="OldFence"]
+mesh = SubResource("Board")
+position = Vector3(0, 0.43, 0)
+scale = Vector3(0.14, 0.99, 0.17)
+material_override = SubResource("DarkBoards")
+
+[node name="Post3" type="MeshInstance3D" parent="OldFence"]
+mesh = SubResource("Board")
+position = Vector3(1.24, 0.43, 0)
+scale = Vector3(0.14, 0.99, 0.17)
+material_override = SubResource("DarkBoards")
+
+[node name="UpperRail" type="MeshInstance3D" parent="OldFence"]
+mesh = SubResource("Board")
+position = Vector3(0, 0.65, 0)
+rotation_degrees = Vector3(0, 0, -3)
+scale = Vector3(2.6, 0.13, 0.075)
+material_override = SubResource("DarkBoards")
+
+[node name="LowerRail" type="MeshInstance3D" parent="OldFence"]
+mesh = SubResource("Board")
+position = Vector3(0, 0.34, 0)
+scale = Vector3(2.6, 0.13, 0.075)
+material_override = SubResource("DarkBoards")
+
+[node name="FenceCollision" type="CollisionShape3D" parent="OldFence"]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("FenceShape")
