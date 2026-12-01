@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://src/story/caretaker/malha_antigo_caseiro.glb" id="1_modelo"]
+[ext_resource type="Shader" path="res://src/story/caretaker/espirito_maligno.gdshader" id="2_espirito"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_espirito"]
+shader = ExtResource("2_espirito")
+
+[node name="EspiritoMaligno" type="Node3D"]
+
+[node name="Modelo" parent="." instance=ExtResource("1_modelo")]
+
+[node name="Malha" parent="Modelo" index="0"]
+cast_shadow = 0
+material_override = SubResource("ShaderMaterial_espirito")
+
+[editable path="Modelo"]

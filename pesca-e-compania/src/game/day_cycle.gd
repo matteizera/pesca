@@ -1,11 +1,16 @@
 class_name DayCycle
 extends Node
-## Dias do jogo: relógio, luz e névoa de dia/noite, dormir na cama e o objetivo de cada dia.
-## `time_of_day` vai de `start_hour` (06:00) até `pass_out_hour` (26 = 02:00 do dia seguinte).
+## Dias da história: etapas (objetivos) em ordem, luz e névoa de dia/noite e dormir na cama.
+## O relógio não corre sozinho: cada etapa tem sua hora, e cumprir uma etapa faz o relógio
+## andar (rápido, em `hours_per_second`) até a hora da próxima.
 
 signal message(text: String)
 signal sleep_started
 signal day_started(day: int)
+## Uma etapa foi cumprida (antes de passar para a próxima).
+signal step_completed(step: DayObjective)
+## Uma etapa ficou ativa (no começo do jogo, ao avançar e ao acordar). `step` é null depois da última.
+signal step_started(step: DayObjective)
 
 @export_group("Cena")
 @export var environment: WorldEnvironment
@@ -16,12 +21,10 @@ signal day_started(day: int)
 @export var wake_point: Marker3D
 
 @export_group("Tempo")
+## Hora de acordar quando o dia não tem etapas.
 @export var start_hour: float = 6.0
-@export var real_seconds_per_game_hour: float = 30.0
-## A partir desta hora a cama deixa dormir.
-@export var sleep_from_hour: float = 18.0
-## Acordado até esta hora, o jogador desmaia (26 = 02:00).
-@export var pass_out_hour: float = 26.0
+## Velocidade com que o relógio anda até a hora da próxima etapa.
+@export var hours_per_second: float = 2.0
 @export var sleep_fade_seconds: float = 1.2
 ## Tempo com a tela toda preta antes de começar o dia seguinte.
 @export var sleep_black_seconds: float = 0.6
@@ -33,8 +36,11 @@ signal day_started(day: int)
 @export var day_fog_color: Color = Color(0.32, 0.35, 0.38)
 @export var twilight_fog_color: Color = Color(0.45, 0.32, 0.3)
 @export var night_fog_color: Color = Color(0.03, 0.04, 0.07)
-@export var day_fog_density: float = 0.04
-@export var night_fog_density: float = 0.07
+@export var day_fog_start: float = 4.0
+@export var night_fog_start: float = 1.0
+## Distância em que a neblina fica 100% opaca: de dia / de noite.
+@export var day_fog_end: float = 25.0
+@export var night_fog_end: float = 15.0
 @export var day_ambient: Color = Color(0.45, 0.47, 0.5)
 @export var night_ambient: Color = Color(0.07, 0.09, 0.15)
 @export var day_light_energy: float = 0.8
@@ -44,33 +50,78 @@ signal day_started(day: int)
 ## Direção fixa do luar (graus).
 @export var moon_rotation_degrees: Vector3 = Vector3(-40.0, 30.0, 0.0)
 
-@export_group("Dias")
-@export var objectives: Array[DayObjective] = []
+@export_group("História")
+## Um `StoryDay` por dia, em ordem.
+@export var days: Array[StoryDay] = []
+## F9 cumpre a etapa atual (só em build de debug), para testar enquanto os eventos não existem.
+@export var debug_skip_key: bool = true
 
 var day: int = 1
+var step_index: int = 0
 var time_of_day: float
-var objective_index: int = 0
+## Hora para onde o relógio está andando.
+var target_hour: float
 var fish_progress: int = 0
 var is_sleeping: bool = false
 
 
 func _ready() -> void:
-	time_of_day = start_hour
+	time_of_day = _day_start_hour()
+	target_hour = time_of_day
 	if bed != null:
 		bed.interacted.connect(_on_bed_interacted)
 	if player != null:
 		player.rod.fish_caught.connect(_on_fish_caught)
 	refresh_lighting()
+	(func() -> void: step_started.emit(current_step())).call_deferred()
 
 
 func _process(delta: float) -> void:
+	if time_of_day < target_hour:
+		time_of_day = minf(time_of_day + delta * hours_per_second, target_hour)
+		refresh_lighting()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not debug_skip_key or not OS.is_debug_build():
+		return
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
+		skip_step()
+		get_viewport().set_input_as_handled()
+
+
+## Debug (F9 e menu de pausa): cumpre a etapa atual; se for a de dormir, dorme.
+func skip_step() -> void:
+	var step: DayObjective = current_step()
+	if step == null or is_sleeping:
+		return
+	if step.kind == DayObjective.Kind.SLEEP:
+		sleep()
+	else:
+		_complete_step()
+
+
+## Debug e carregar jogo: vai direto para um dia/etapa, na hora da etapa, acordando ao lado da cama.
+func go_to(new_day: int, new_step: int = 0) -> void:
 	if is_sleeping:
 		return
-	time_of_day += delta / real_seconds_per_game_hour
-	if time_of_day >= pass_out_hour:
-		message.emit("Você desmaiou de cansaço.")
-		sleep()
+	day = clampi(new_day, 1, maxi(days.size(), 1))
+	var story_day: StoryDay = current_day()
+	step_index = clampi(new_step, 0, story_day.steps.size() if story_day != null else 0)
+	fish_progress = 0
+	var step: DayObjective = current_step()
+	time_of_day = step.hour if step != null else _day_start_hour()
+	target_hour = time_of_day
+	if player != null:
+		player.rod.put_away()
+		if wake_point != null:
+			player.teleport(wake_point.global_transform)
 	refresh_lighting()
+	day_started.emit(day)
+	message.emit("Dia %d
+%s" % [day, objective_text()])
+	step_started.emit(step)
 
 
 ## Hora do relógio (0 a 24).
@@ -89,30 +140,47 @@ func daylight_at(hour: float) -> float:
 	return smoothstep(dawn.x, dawn.y, h) * (1.0 - smoothstep(dusk.x, dusk.y, h))
 
 
-func current_objective() -> DayObjective:
-	return objectives[objective_index] if objective_index < objectives.size() else null
+func current_day() -> StoryDay:
+	return days[day - 1] if day - 1 < days.size() else null
 
 
-func is_objective_done() -> bool:
-	var objective: DayObjective = current_objective()
-	return objective == null or fish_progress >= objective.fish_required
+func current_step() -> DayObjective:
+	var story_day: StoryDay = current_day()
+	if story_day == null or step_index >= story_day.steps.size():
+		return null
+	return story_day.steps[step_index]
 
 
 func objective_text() -> String:
-	var objective: DayObjective = current_objective()
-	if objective == null:
-		return "Sem objetivo por enquanto."
-	if is_objective_done():
-		return "%s (feito)" % objective.description
-	return "%s (%d/%d)" % [objective.description, fish_progress, objective.fish_required]
+	var step: DayObjective = current_step()
+	if step == null:
+		return "Fim." if day >= days.size() else ""
+	if step.kind == DayObjective.Kind.FISH and step.fish_required > 1:
+		return "%s (%d/%d)" % [step.description, fish_progress, step.fish_required]
+	return step.description
 
 
 func can_sleep() -> bool:
-	return time_of_day >= sleep_from_hour
+	var step: DayObjective = current_step()
+	return step != null and step.kind == DayObjective.Kind.SLEEP
 
 
-## Dorme: escurece, passa para o dia seguinte às `start_hour` e acorda na cama.
-## Se o objetivo foi cumprido, o próximo dia traz o objetivo seguinte.
+## Algo da história aconteceu. Cumpre a etapa atual se ela espera por este evento.
+## Devolve true se cumpriu.
+func complete_event(event_id: StringName) -> bool:
+	var step: DayObjective = current_step()
+	if step == null or step.kind != DayObjective.Kind.EVENT or step.event_id != event_id:
+		return false
+	_complete_step()
+	return true
+
+
+func is_event_active(event_id: StringName) -> bool:
+	var step: DayObjective = current_step()
+	return step != null and step.kind == DayObjective.Kind.EVENT and step.event_id == event_id
+
+
+## Dorme (ou apaga): escurece, passa para o dia seguinte e acorda na cama.
 func sleep() -> void:
 	if is_sleeping:
 		return
@@ -122,17 +190,18 @@ func sleep() -> void:
 	sleep_started.emit()
 	await get_tree().create_timer(sleep_fade_seconds + sleep_black_seconds).timeout
 
-	if current_objective() != null and is_objective_done():
-		objective_index += 1
-		fish_progress = 0
 	day += 1
-	time_of_day = start_hour
+	step_index = 0
+	fish_progress = 0
+	time_of_day = _day_start_hour()
+	target_hour = time_of_day
 	if player != null and wake_point != null:
 		player.teleport(wake_point.global_transform)
 	refresh_lighting()
 	is_sleeping = false
 	day_started.emit(day)
 	message.emit("Dia %d\n%s" % [day, objective_text()])
+	step_started.emit(current_step())
 
 
 func refresh_lighting() -> void:
@@ -143,7 +212,8 @@ func refresh_lighting() -> void:
 		var env: Environment = environment.environment
 		env.fog_light_color = fog
 		env.background_color = fog
-		env.fog_density = lerpf(night_fog_density, day_fog_density, light)
+		env.fog_depth_begin = lerpf(night_fog_start, day_fog_start, light)
+		env.fog_depth_end = lerpf(night_fog_end, day_fog_end, light)
 		env.ambient_light_color = night_ambient.lerp(day_ambient, light)
 	if sun != null:
 		# De dia a luz segue o sol (nasce a leste, se põe a oeste); de noite, um luar fixo.
@@ -156,6 +226,30 @@ func refresh_lighting() -> void:
 	get_tree().call_group("night_listeners", "set_night_amount", 1.0 - light)
 
 
+func _day_start_hour() -> float:
+	var story_day: StoryDay = current_day()
+	if story_day == null or story_day.steps.is_empty():
+		return start_hour
+	return story_day.steps[0].hour
+
+
+func _complete_step() -> void:
+	var step: DayObjective = current_step()
+	if step == null:
+		return
+	step_completed.emit(step)
+	if step.ends_day:
+		sleep()
+		return
+	step_index += 1
+	fish_progress = 0
+	var next: DayObjective = current_step()
+	if next != null:
+		target_hour = maxf(next.hour, time_of_day)
+	message.emit(objective_text())
+	step_started.emit(next)
+
+
 func _on_bed_interacted(_player: Player) -> void:
 	if is_sleeping:
 		return
@@ -166,11 +260,9 @@ func _on_bed_interacted(_player: Player) -> void:
 
 
 func _on_fish_caught(_species: FishSpecies, _weight_kg: float) -> void:
-	var objective: DayObjective = current_objective()
-	if objective == null or is_objective_done():
-		return
-	if objective.after_hour >= 0.0 and time_of_day < objective.after_hour:
+	var step: DayObjective = current_step()
+	if step == null or step.kind != DayObjective.Kind.FISH:
 		return
 	fish_progress += 1
-	if is_objective_done():
-		message.emit("Objetivo cumprido. Durma quando anoitecer.")
+	if fish_progress >= step.fish_required:
+		_complete_step()

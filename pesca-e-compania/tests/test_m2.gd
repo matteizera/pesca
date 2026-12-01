@@ -22,8 +22,8 @@ func _run() -> void:
 	rod.fish_caught.connect(func(s: FishSpecies, _w: float) -> void: _caught.append(s))
 	rod.rng.seed = 42
 
-	_check(rod.species_pool.size() == 4, "4 espécies no sorteio")
-	_check(rod.species_pool.any(func(s: FishSpecies) -> bool: return s.is_anomaly), "pelo menos uma espécie 'errada'")
+	_check(rod.species_pool.size() == 3, "3 espécies no sorteio")
+	_check(not rod.species_pool.any(func(s: FishSpecies) -> bool: return s.is_anomaly), "nenhuma espécie 'errada' no sorteio (o Peixe pálido saiu)")
 	_test_minigame(rod.species_pool)
 	_check(FishingRod.bent_tip_offset(0.0, 1.4).is_equal_approx(Vector3(0, 1.4, 0)), "sem curva a ponta fica reta")
 	var bent: Vector3 = FishingRod.bent_tip_offset(90.0, 1.4)
@@ -41,14 +41,16 @@ func _run() -> void:
 	_check(rod.state == FishingRod.State.IDLE and rod.visible, "Q equipa a vara")
 
 	# Lançar em terra.
-	_place(player, Vector3(-3, 1.05, 7), Vector3(-3, 1.05, -5))
+	var spawn: Marker3D = main.get_node("Island/SpawnPoint")
+	_place(player, spawn.global_position, spawn.global_position + Vector3.LEFT)
 	await _cast(0.5)
 	await create_timer(rod.cast_flight_time + 0.3).timeout
 	_check(rod.state == FishingRod.State.IDLE and _messages.back().contains("terra"), "boia em terra volta (msg '%s')" % _messages.back())
 
 	# Pescar na ponta do píer.
 	rod.bite_delay_range = Vector2(0.4, 0.4)
-	_place(player, Vector3(2, 1.05, 30), Vector3(2, 1.05, 45))
+	var fishing_spot: Marker3D = main.get_node("Island/Pier/FishingSpot")
+	_place(player, fishing_spot.global_position, fishing_spot.global_position - fishing_spot.global_basis.z)
 	await _cast(1.0)
 	await create_timer(rod.cast_flight_time + 0.1).timeout
 	_check(rod.state == FishingRod.State.WAITING, "boia na água espera mordida")
@@ -180,11 +182,16 @@ func _test_minigame(pool: Array[FishSpecies]) -> void:
 		r = idle.step(DT)
 	_check(r == ReelMinigame.Result.LINE_BROKE, "parado fora do círculo arrebenta a linha")
 
-	# Tempo dentro do círculo: 3 s + 0,3 s por kg; fora ele volta na mesma velocidade.
+	# Tempo dentro do círculo: 3 s fixos para qualquer peixe; fora ele volta na mesma velocidade.
 	var calm := FishSpecies.new()
 	calm.strength = 0.0
 	var game := ReelMinigame.new(calm, 5.0, RandomNumberGenerator.new())
-	_check(is_equal_approx(game.hold_required, 4.5), "peixe de 5 kg exige 4,5 s no círculo (veio %.2f)" % game.hold_required)
+	_check(is_equal_approx(game.hold_required, 3.0), "peixe de 5 kg exige 3 s no círculo (veio %.2f)" % game.hold_required)
+	var heavy := ReelMinigame.new(calm, 60.0, RandomNumberGenerator.new())
+	_check(is_equal_approx(heavy.hold_required, 3.0), "peixe de 60 kg também exige 3 s (veio %.2f)" % heavy.hold_required)
+	var shark: FishSpecies = load("res://src/fishing/species/tubarao.tres")
+	var shark_game := ReelMinigame.new(shark, 50.0, RandomNumberGenerator.new())
+	_check(shark_game.hits_required == 1, "tubarão tem só 1 etapa (veio %d)" % shark_game.hits_required)
 	game.reticle = game.target
 	game.move_reticle(Vector2.ZERO)
 	_hold(game, 2.0)
@@ -198,10 +205,10 @@ func _test_minigame(pool: Array[FishSpecies]) -> void:
 	_check(not game.pull() and game.hits == 0, "clique fora do círculo não conta")
 	game.reticle = game.target
 	game.move_reticle(Vector2.ZERO)
-	_hold(game, 3.4)
-	_check(not game.is_ready, "1,0 + 3,4 s ainda não basta")
+	_hold(game, 1.9)
+	_check(not game.is_ready, "1,0 + 1,9 s ainda não basta")
 	_hold(game, 0.15)
-	_check(game.is_ready, "completar 4,5 s libera o clique")
+	_check(game.is_ready, "completar 3 s libera o clique")
 	var old_target: Vector2 = game.target
 	_check(game.pull() and game.hits == 1 and game.target != old_target and game.hold_time == 0.0, "clique conta, move o alvo e zera o tempo")
 

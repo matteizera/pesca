@@ -1,15 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0plw14345p1c"]
 
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://src/world/island.tscn" id="2_island"]
-[ext_resource type="Shader" path="res://src/world/psx/psx_post.gdshader" id="4_psx_post"]
+[ext_resource type="PackedScene" uid="uid://bb2lauweg8t2h" path="res://src/world/island.tscn" id="2_island"]
+[ext_resource type="Shader" uid="uid://qnl18ynh6jsm" path="res://src/world/psx/psx_post.gdshader" id="4_psx_post"]
 [ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://src/ui/pause_menu.tscn" id="6_pause"]
-[ext_resource type="Script" path="res://src/game/day_cycle.gd" id="7_day_cycle"]
-[ext_resource type="Script" path="res://src/game/day_objective.gd" id="8_objective"]
-[ext_resource type="Resource" path="res://src/game/days/day_1.tres" id="9_day_1"]
-[ext_resource type="Resource" path="res://src/game/days/day_2.tres" id="10_day_2"]
-[ext_resource type="Resource" path="res://src/game/days/day_3.tres" id="11_day_3"]
+[ext_resource type="Script" uid="uid://cj4rqv64ql5hs" path="res://src/game/day_cycle.gd" id="7_day_cycle"]
+[ext_resource type="Script" uid="uid://3j17yyfxiq6i" path="res://src/game/story_day.gd" id="8_story_day"]
+[ext_resource type="Resource" uid="uid://b2hwhpee2lwpr" path="res://src/game/days/day_1.tres" id="9_day_1"]
+[ext_resource type="Resource" uid="uid://cke2q7ikkde0k" path="res://src/game/days/day_2.tres" id="10_day_2"]
+[ext_resource type="Resource" uid="uid://kfnwo8hkdbry" path="res://src/game/days/day_3.tres" id="11_day_3"]
+[ext_resource type="Resource" uid="uid://dswen2ie2euik" path="res://src/game/days/day_4.tres" id="12_day_4"]
+[ext_resource type="Resource" uid="uid://bbfehxrwbj1pk" path="res://src/game/days/day_5.tres" id="13_day_5"]
+[ext_resource type="Resource" uid="uid://ojgh6bijrn8v" path="res://src/game/days/day_6.tres" id="14_day_6"]
+[ext_resource type="Resource" uid="uid://dmc8yhe66e1l" path="res://src/game/days/day_7.tres" id="15_day_7"]
+[ext_resource type="Script" uid="uid://dushth2675rhh" path="res://src/story/story_director.gd" id="16_story"]
+[ext_resource type="Resource" path="res://src/fishing/species/tubarao.tres" id="17_tubarao"]
+[ext_resource type="Script" uid="uid://bgyhqd6bbxsoy" path="res://src/enemies/fog_spirits.gd" id="18_fog_spirits"]
+[ext_resource type="Script" uid="uid://m22affc57t8m" path="res://src/world/beach_wind.gd" id="19_beach_wind"]
+[ext_resource type="AudioStream" uid="uid://cjwpn63jbgyjg" path="res://assets/audio/wind.wav" id="20_wind"]
+[ext_resource type="Script" uid="uid://bwrmhart0pqgp" path="res://src/game/ambient_loop.gd" id="21_ambient"]
+[ext_resource type="AudioStream" uid="uid://bo22nmgnnv4ft" path="res://assets/audio/static.wav" id="22_static"]
+[ext_resource type="Script" path="res://src/world/forest_birds.gd" id="23_birds"]
+[ext_resource type="AudioStream" path="res://assets/audio/wood-thrush.mp3" id="24_thrush"]
+[ext_resource type="Script" path="res://src/world/bunker_ambience.gd" id="25_bunker_amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/bunker_ambience.wav" id="26_bunker_amb"]
 
 [sub_resource type="Environment" id="Environment_fog"]
 background_mode = 1
@@ -18,40 +33,74 @@ ambient_light_source = 2
 ambient_light_color = Color(0.45, 0.47, 0.5, 1)
 ambient_light_energy = 0.6
 fog_enabled = true
+fog_mode = 1
 fog_light_color = Color(0.32, 0.35, 0.38, 1)
-fog_density = 0.04
+fog_density = 1.0
+fog_depth_begin = 4.0
+fog_depth_end = 25.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_post"]
 shader = ExtResource("4_psx_post")
 shader_parameter/color_levels = 32.0
 shader_parameter/dither_strength = 1.0
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1586493411]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=458691739]
 environment = SubResource("Environment_fog")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-50, 30, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=251463244]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
 light_energy = 0.8
+shadow_enabled = true
 
-[node name="Island" parent="." instance=ExtResource("2_island")]
+[node name="Island" parent="." unique_id=984683687 instance=ExtResource("2_island")]
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector3(-3, 1.05, 7)
+[node name="Player" parent="." unique_id=532668206 node_paths=PackedStringArray("spawn_point") instance=ExtResource("1_player")]
+spawn_point = NodePath("../Island/SpawnPoint")
 
-[node name="DayCycle" type="Node" parent="." node_paths=PackedStringArray("environment", "sun", "player", "bed", "wake_point")]
+[node name="BeachWind" type="AudioStreamPlayer" parent="." unique_id=531459585 node_paths=PackedStringArray("player", "terrain")]
+stream = ExtResource("20_wind")
+script = ExtResource("19_beach_wind")
+player = NodePath("../Player")
+terrain = NodePath("../Island/Terrain")
+
+[node name="ForestBirds" type="AudioStreamPlayer" parent="." node_paths=PackedStringArray("player", "terrain", "day_cycle")]
+stream = ExtResource("24_thrush")
+script = ExtResource("23_birds")
+player = NodePath("../Player")
+terrain = NodePath("../Island/Terrain")
+day_cycle = NodePath("../DayCycle")
+
+[node name="BunkerAmbience" type="AudioStreamPlayer" parent="." node_paths=PackedStringArray("player", "bunker", "day_cycle")]
+stream = ExtResource("26_bunker_amb")
+script = ExtResource("25_bunker_amb")
+player = NodePath("../Player")
+bunker = NodePath("../Island/Bunker")
+day_cycle = NodePath("../DayCycle")
+
+[node name="StaticAmbient" type="AudioStreamPlayer" parent="." unique_id=1884695976]
+stream = ExtResource("22_static")
+volume_db = -12.0
+script = ExtResource("21_ambient")
+
+[node name="FogSpirits" type="Node3D" parent="." unique_id=953891056 node_paths=PackedStringArray("player", "water_surface") groups=["night_listeners"]]
+script = ExtResource("18_fog_spirits")
+player = NodePath("../Player")
+water_surface = NodePath("../Island/Water")
+
+[node name="DayCycle" type="Node" parent="." unique_id=1513251403 node_paths=PackedStringArray("environment", "sun", "player", "bed", "wake_point")]
 script = ExtResource("7_day_cycle")
 environment = NodePath("../WorldEnvironment")
 sun = NodePath("../Sun")
 player = NodePath("../Player")
 bed = NodePath("../Island/Cabin/Bed/Interactable")
 wake_point = NodePath("../Island/Cabin/WakePoint")
-objectives = Array[ExtResource("8_objective")]([ExtResource("9_day_1"), ExtResource("10_day_2"), ExtResource("11_day_3")])
+days = Array[ExtResource("8_story_day")]([ExtResource("9_day_1"), ExtResource("10_day_2"), ExtResource("11_day_3"), ExtResource("12_day_4"), ExtResource("13_day_5"), ExtResource("14_day_6"), ExtResource("15_day_7")])
 
-[node name="PostProcess" type="CanvasLayer" parent="."]
+[node name="PostProcess" type="CanvasLayer" parent="." unique_id=922536974]
 
-[node name="PSXFilter" type="ColorRect" parent="PostProcess"]
+[node name="PSXFilter" type="ColorRect" parent="PostProcess" unique_id=2049483800]
 material = SubResource("ShaderMaterial_post")
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,9 +109,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player", "day_cycle") instance=ExtResource("5_hud")]
+[node name="HUD" parent="." unique_id=2132149145 node_paths=PackedStringArray("player", "day_cycle") instance=ExtResource("5_hud")]
 player = NodePath("../Player")
 day_cycle = NodePath("../DayCycle")
 
-[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_pause")]
+[node name="PauseMenu" parent="." unique_id=1320292788 node_paths=PackedStringArray("player", "day_cycle", "story") instance=ExtResource("6_pause")]
 player = NodePath("../Player")
+day_cycle = NodePath("../DayCycle")
+story = NodePath("../StoryDirector")
+
+[node name="StoryDirector" type="Node" parent="." unique_id=797623425 node_paths=PackedStringArray("day_cycle", "player", "hud", "island")]
+script = ExtResource("16_story")
+day_cycle = NodePath("../DayCycle")
+player = NodePath("../Player")
+hud = NodePath("../HUD")
+island = NodePath("../Island")
+shark_species = ExtResource("17_tubarao")

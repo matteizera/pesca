@@ -40,13 +40,15 @@ func _run() -> void:
 	_check(player.is_on_floor(), "jogador pousa no chão")
 
 	var start: Vector3 = player.global_position
+	var forward := -player.global_basis.z
+	var right := player.global_basis.x
 	Input.action_press("move_forward")
 	for i: int in 60:
 		await physics_frame
 	Input.action_release("move_forward")
 	var moved: Vector3 = player.global_position - start
-	_check(moved.z < -1.0, "andar para frente move o jogador em -Z (moveu %.2f)" % moved.z)
-	_check(absf(moved.x) < 0.05, "andar para frente não desvia em X")
+	_check(moved.dot(forward) > 1.0, "andar para frente move na direção da visão (%.2f m)" % moved.dot(forward))
+	_check(absf(moved.dot(right)) < 0.05, "andar para frente não desvia para o lado")
 
 	_finish()
 

@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://src/story/shark/malha_tubarao_animada.glb" id="1_model"]
+[ext_resource type="Shader" path="res://src/world/psx/psx_lit.gdshader" id="2_psx"]
+[ext_resource type="Texture2D" path="res://src/story/shark/pele_tubarao.png" id="3_skin"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skin"]
+shader = ExtResource("2_psx")
+shader_parameter/albedo_texture = ExtResource("3_skin")
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Modelo/Malha:blend_shapes/Abertura")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Modelo:rotation_degrees:x")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Modelo:position:y")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+
+[sub_resource type="Animation" id="Animation_bite"]
+resource_name = "mordida"
+length = 1.15
+tracks/0/type = "value"
+tracks/0/path = NodePath("Modelo/Malha:blend_shapes/Abertura")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.27, 0.38, 0.68, 0.82, 0.96, 1.07, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08, 0.74, 1.0, 1.0, 0.8, 0.26, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Modelo:rotation_degrees:x")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.38, 0.68, 0.82, 1.07, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.9, -9.0, -9.0, -7.0, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Modelo:position:y")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.38, 0.68, 0.82, 1.07, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, 0.18, 0.18, 0.14, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_shark"]
+_data = {&"RESET": SubResource("Animation_reset"), &"mordida": SubResource("Animation_bite")}
+
+[node name="Tubarao" type="Node3D"]
+
+[node name="Modelo" parent="." instance=ExtResource("1_model")]
+
+[node name="Malha" parent="Modelo" index="0"]
+material_override = SubResource("ShaderMaterial_skin")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_shark")}
+
+[editable path="Modelo"]

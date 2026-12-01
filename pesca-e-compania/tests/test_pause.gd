@@ -78,8 +78,65 @@ func _run() -> void:
 		_check(signf(front.x) == hand_sign and absf(front.y + 45.0 * hand_sign) < 4.0 and front.z > 15.0, "%s, boia na frente: gira 45° para o lado da mão e sobe (giro %.0f°, lado %.2f m, sobe %.0f°)" % [hand_name, front.y, front.x, front.z])
 	bobber.visible = false
 
+	await _test_menu_pages(main, menu, player)
+
 	print("%d falha(s)" % _failures.size())
 	quit(1 if not _failures.is_empty() else 0)
+
+
+## Páginas do menu: principal, opções (volume), debug (dia, itens, objetivo) e salvar/carregar.
+func _test_menu_pages(main: Node, menu: CanvasLayer, player: Player) -> void:
+	var day_cycle: DayCycle = main.get_node("DayCycle")
+	var story: StoryDirector = main.get_node("StoryDirector")
+	menu.open()
+	for name: String in ["Resume", "Options", "Debug", "Save", "Quit"]:
+		_check((menu.get_node("%" + name) as Button).visible, "principal tem o botão %s" % name)
+	(menu.get_node("%Options") as Button).pressed.emit()
+	_check((menu.get_node("%OptionsPage") as Control).visible and not (menu.get_node("%MainPage") as Control).visible, "Opções de jogo abre a página de opções")
+	(menu.get_node("%Volume") as HSlider).value = 0.5
+	_check(absf(SaveGame.master_volume() - 0.5) < 0.01, "slider muda o volume geral")
+	(menu.get_node("%Volume") as HSlider).value = 0.0
+	_check(AudioServer.is_bus_mute(0), "volume zero muta")
+	(menu.get_node("%Volume") as HSlider).value = 1.0
+	await _tap_pause()
+	_check(menu.visible and (menu.get_node("%MainPage") as Control).visible, "Esc numa subpágina volta para a principal")
+
+	(menu.get_node("%Debug") as Button).pressed.emit()
+	_check((menu.get_node("%DebugPage") as Control).visible, "Debug abre a página de debug")
+	var days: HBoxContainer = menu.get_node("%Days")
+	_check(days.get_child_count() == day_cycle.days.size(), "um botão por dia (%d)" % days.get_child_count())
+	(days.get_child(2) as Button).pressed.emit()
+	_check(day_cycle.day == 3 and day_cycle.step_index == 0, "botão 3 leva ao Dia 3")
+	_check(is_equal_approx(day_cycle.time_of_day, day_cycle.days[2].steps[0].hour), "relógio na hora da 1ª etapa do Dia 3")
+	_check((menu.get_node("%Objective") as Label).text.begins_with("Dia 3, etapa 1"), "objetivo atual aparece no debug")
+	(menu.get_node("%CompleteStep") as Button).pressed.emit()
+	_check(day_cycle.step_index == 1, "Concluir objetivo avança a etapa")
+	_check(story.has_lantern, "mundo segue a etapa nova (lanterna do Dia 3)")
+	(days.get_child(0) as Button).pressed.emit()
+	await process_frame
+	_check(day_cycle.day == 1 and not story.has_lantern and not story.has_gun, "voltar ao Dia 1 tira os itens")
+	for item: String in ["Lantern", "Gun", "Key"]:
+		(menu.get_node("%" + item) as Button).pressed.emit()
+	_check(story.has_lantern and story.has_gun and story.has_key, "botões dão lanterna, arma e chave")
+	var fish_step: DayObjective = day_cycle.current_step()
+	if fish_step != null and fish_step.kind == DayObjective.Kind.FISH:
+		var before: int = day_cycle.step_index * 100 + day_cycle.fish_progress
+		(menu.get_node("%Fish") as Button).pressed.emit()
+		_check(day_cycle.step_index * 100 + day_cycle.fish_progress > before, "botão Peixe conta para a etapa de pesca")
+
+	# Salvar e carregar (num arquivo de teste, para não mexer no save do jogador).
+	var path: String = "user://test_save.cfg"
+	day_cycle.go_to(5, 1)
+	player.rod.difficulty = ReelMinigame.Difficulty.HARD
+	_check(SaveGame.save(day_cycle, player, path) == OK, "salvar grava o arquivo")
+	day_cycle.go_to(2)
+	player.rod.difficulty = ReelMinigame.Difficulty.NORMAL
+	_check(SaveGame.load_into(day_cycle, player, path), "carregar acha o save")
+	_check(day_cycle.day == 5 and day_cycle.step_index == 1, "carregar volta ao Dia 5, etapa 2")
+	_check(player.rod.difficulty == ReelMinigame.Difficulty.HARD, "carregar volta as opções")
+	DirAccess.remove_absolute(path)
+	(menu.get_node("%Resume") as Button).pressed.emit()
+	_check(not menu.visible and not paused, "Continuar fecha a partir da principal")
 
 
 func _test_difficulty_rules() -> void:
@@ -112,7 +169,7 @@ func _test_difficulty_rules() -> void:
 	_check(hard.pull() and is_equal_approx(hard.target_radius, base), "Difícil: círculo novo volta ao tamanho cheio")
 
 	# Difícil continua possível: jogador simulado pesca todas as espécies.
-	for path: String in ["tainha", "robalo", "garoupa", "peixe_palido"]:
+	for path: String in ["tainha", "robalo", "garoupa"]:
 		var fish: FishSpecies = load("res://src/fishing/species/%s.tres" % path)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 7

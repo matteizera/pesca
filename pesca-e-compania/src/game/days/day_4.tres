@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StoryDay" format=3 uid="uid://dswen2ie2euik"]
+
+[ext_resource type="Script" uid="uid://3j17yyfxiq6i" path="res://src/game/story_day.gd" id="1_day"]
+[ext_resource type="Script" uid="uid://c2jfsi6iiqx4t" path="res://src/game/day_objective.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("2_step")
+description = "Vá pescar no píer"
+kind = 1
+event_id = &"tubarao_arma"
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("2_step")
+description = "Procure a arma na vila"
+kind = 1
+hour = 10.0
+event_id = &"arma_pega"
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("2_step")
+description = "Durma"
+kind = 2
+hour = 19.0
+
+[resource]
+script = ExtResource("1_day")
+steps = Array[ExtResource("2_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3")])

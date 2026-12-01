@@ -1,9 +1,33 @@
-[gd_resource type="Resource" script_class="DayObjective" format=3]
+[gd_resource type="Resource" script_class="StoryDay" format=3 uid="uid://cke2q7ikkde0k"]
 
-[ext_resource type="Script" path="res://src/game/day_objective.gd" id="1_objective"]
+[ext_resource type="Script" uid="uid://3j17yyfxiq6i" path="res://src/game/story_day.gd" id="1_day"]
+[ext_resource type="Script" uid="uid://c2jfsi6iiqx4t" path="res://src/game/day_objective.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("2_step")
+description = "Vá pescar no píer"
+kind = 1
+hour = 7.0
+event_id = &"tubarao_fisgado"
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("2_step")
+description = "Pesque um peixe para pagar o tubarão"
+hour = 9.0
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("2_step")
+description = "Entregue o peixe ao tubarão"
+kind = 1
+hour = 10.0
+event_id = &"tubarao_pago"
+
+[sub_resource type="Resource" id="Step_4"]
+script = ExtResource("2_step")
+description = "Durma"
+kind = 2
+hour = 19.0
 
 [resource]
-script = ExtResource("1_objective")
-description = "Pesque 3 peixes"
-fish_required = 3
-after_hour = -1.0
+script = ExtResource("1_day")
+steps = Array[ExtResource("2_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4")])

@@ -10,6 +10,7 @@ signal message_shown(text: String)
 @export var acceleration: float = 10.0
 @export var mouse_sensitivity: float = 0.0025
 @export var max_pitch_degrees: float = 85.0
+@export var spawn_point: Marker3D
 
 @onready var _head: Node3D = $Head
 @onready var _interact_ray: RayCast3D = $Head/Camera3D/InteractRay
@@ -20,6 +21,8 @@ var _focused: Interactable = null
 
 
 func _ready() -> void:
+	if spawn_point != null:
+		teleport(spawn_point.global_transform)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_interact_ray.add_exception(self)
 
