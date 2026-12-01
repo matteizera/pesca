@@ -80,6 +80,10 @@ const StdDeformer := preload("res://addons/deformablemesh/dm_std_deformer.gd")
 @onready var _line: MeshInstance3D = $Line
 
 var state: State = State.HIDDEN
+## Se definido, a próxima mordida é desta espécie (peixes da história, como o tubarão).
+var forced_species: FishSpecies
+## Trava a vara guardada (cenas da história, mira da arma).
+var locked: bool = false
 var cast_power: float = 0.0
 var minigame: ReelMinigame
 var rng := RandomNumberGenerator.new()
@@ -129,7 +133,7 @@ func is_busy() -> bool:
 func _process(delta: float) -> void:
 	match state:
 		State.HIDDEN:
-			if Input.is_action_just_pressed("toggle_rod"):
+			if Input.is_action_just_pressed("toggle_rod") and not locked:
 				_set_state(State.IDLE)
 		State.IDLE:
 			if Input.is_action_just_pressed("toggle_rod"):
@@ -232,6 +236,8 @@ func _reel(delta: float) -> void:
 
 
 func _pick_species() -> FishSpecies:
+	if forced_species != null:
+		return forced_species
 	var total: float = 0.0
 	for fish: FishSpecies in species_pool:
 		total += fish.rarity_weight

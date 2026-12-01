@@ -7,7 +7,6 @@
 [ext_resource type="Resource" path="res://src/fishing/species/tainha.tres" id="6_tainha"]
 [ext_resource type="Resource" path="res://src/fishing/species/robalo.tres" id="7_robalo"]
 [ext_resource type="Resource" path="res://src/fishing/species/garoupa.tres" id="8_garoupa"]
-[ext_resource type="Resource" path="res://src/fishing/species/peixe_palido.tres" id="9_palido"]
 [ext_resource type="Script" uid="uid://b1g4yotrd7o86" path="res://src/fishing/fish_species.gd" id="10_species"]
 [ext_resource type="Script" uid="uid://iakvtj364g6q" path="res://addons/deformablemesh/dm_deformable_mesh.gd" id="11_deformable"]
 [ext_resource type="Script" uid="uid://c0qauxqxaunnv" path="res://addons/deformablemesh/dm_std_deformer.gd" id="12_std_deformer"]
@@ -44,7 +43,6 @@ rings = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bobber"]
 shading_mode = 0
-disable_fog = true
 albedo_color = Color(1, 0.35, 0.1, 1)
 texture_filter = 0
 
@@ -69,7 +67,7 @@ albedo_color = Color(0.75, 0.75, 0.7, 1)
 
 [node name="FishingRod" type="Node3D" unique_id=1342647697]
 script = ExtResource("1_rod")
-species_pool = Array[ExtResource("10_species")]([ExtResource("6_tainha"), ExtResource("7_robalo"), ExtResource("8_garoupa"), ExtResource("9_palido")])
+species_pool = Array[ExtResource("10_species")]([ExtResource("6_tainha"), ExtResource("7_robalo"), ExtResource("8_garoupa")])
 bend_min_degrees = 60.0
 bend_max_degrees = 90.0
 

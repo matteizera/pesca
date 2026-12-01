@@ -1,8 +1,8 @@
 class_name ReelMinigame
 extends RefCounted
 ## Briga com o peixe: o jogador arrasta a mira (mouse) até o círculo enquanto o peixe
-## empurra a mira para longe. Com a mira dentro do círculo o tempo acumula (base + por kg
-## do peixe); fora ele volta na mesma velocidade e a tensão sobe. Com o tempo completo,
+## empurra a mira para longe. Com a mira dentro do círculo o tempo acumula (HOLD_SECONDS,
+## igual para todos os peixes); fora ele volta na mesma velocidade e a tensão sobe. Com o tempo completo,
 ## clicar conta um puxão. Tensão cheia arrebenta a linha.
 ## Coordenadas em unidades da "arena": centro (0, 0), bordas em ±ARENA, y para baixo.
 ## Dificuldade HARD: o círculo encolhe com o tempo em cada etapa e, fora dele,
@@ -23,9 +23,8 @@ const TENSION_FALL: float = 0.3
 const EARLY_PULL_PENALTY: float = 0.25
 const HIT_RELIEF: float = 0.2
 const BASE_HITS: float = 4.0
-## Tempo dentro do círculo antes de o clique valer.
-const HOLD_BASE_SECONDS: float = 3.0
-const HOLD_SECONDS_PER_KG: float = 0.3
+## Tempo dentro do círculo antes de o clique valer (fixo, igual para todos os peixes).
+const HOLD_SECONDS: float = 3.0
 ## Difícil: o círculo vai de 100% a HARD_MIN_RADIUS_FACTOR em HARD_SHRINK_SECONDS por etapa.
 const HARD_MIN_RADIUS_FACTOR: float = 0.45
 const HARD_SHRINK_SECONDS: float = 6.0
@@ -72,9 +71,9 @@ func _init(fish: FishSpecies, fish_weight_kg: float, rng: RandomNumberGenerator,
 	species = fish
 	difficulty = level
 	weight_kg = fish_weight_kg
-	hold_required = HOLD_BASE_SECONDS + HOLD_SECONDS_PER_KG * weight_kg
+	hold_required = HOLD_SECONDS
 	_rng = rng
-	hits_required = maxi(2, roundi(BASE_HITS * species.stamina))
+	hits_required = species.reel_stages if species.reel_stages > 0 else maxi(2, roundi(BASE_HITS * species.stamina))
 	base_target_radius = BASE_TARGET_RADIUS * (1.2 - species.strength * 0.6)
 	target_radius = base_target_radius
 	_wander_angle = _rng.randf() * TAU

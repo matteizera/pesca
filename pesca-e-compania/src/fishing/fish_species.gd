@@ -16,5 +16,7 @@ extends Resource
 @export_range(0.0, 1.0) var lunge_chance: float = 0.1
 ## Multiplica o tempo para recolher a linha.
 @export var stamina: float = 1.0
+## Se maior que 0, número fixo de etapas (puxões) da briga, ignorando `stamina`.
+@export var reel_stages: int = 0
 ## Espécie "errada", ligada ao horror da história.
 @export var is_anomaly: bool = false
