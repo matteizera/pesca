@@ -17,9 +17,9 @@
 Um trecho curto e completo do jogo:
 - Ilha com cabana, farol e píer; mar ao redor; névoa.
 - Movimento em 1ª pessoa e interação com objetos.
-- Pesca completa no píer, com 3 a 5 espécies (pelo menos uma "errada").
-- Ciclo dia/noite; dormir na cabana avança o dia.
-- 2 ou 3 dias de história com 1 ou 2 eventos de horror ligados ao farol.
+- Pesca completa no píer, com 3 a 5 espécies comuns; o único peixe anormal é o tubarão da história.
+- Ciclo dia/noite guiado pelos objetivos da história (o tempo só avança cumprindo-os); dormir na cabana avança o dia.
+- 7 dias de história (roteiro em [`historia.md`](../historia.md)): passos na vila, tubarão que fala e ajuda, farol apagado com o polvo, arma na vila, bunker com lanterna e chave, confronto com o antigo caseiro possuído (um tiro) e volta do barco. Dois finais.
 - Diário com as espécies e as notas da história.
 
 Fora do slice: barco, outras ilhas, economia, save avançado, opções completas.
@@ -37,5 +37,5 @@ Fora do slice: barco, outras ilhas, economia, save avançado, opções completas
 Cada marco deve terminar jogável e validado em headless (`tech.md`).
 
 ## Em aberto
-- Enredo: o que há no farol, quem é o jogador, como termina o slice.
+- Enredo definido em [`historia.md`](../historia.md); as lacunas estão na seção "Em aberto" de lá.
 - Se a câmera mostra o corpo/mãos do jogador ou só a vara.

@@ -1,6 +1,6 @@
 # Gameplay
 
-Última revisão: 2026-11-26
+Última revisão: 2026-12-01
 
 > Cada seção diz se está implementada ou planejada.
 
@@ -10,8 +10,8 @@
   - Porta da cabana abre para dentro e fecha (para fechar, mire na porta aberta).
   - Cama: dorme a partir das 18:00 (antes: "Ainda não estou com sono."). Diário: "As páginas estão em branco." (M4).
   - Porta do farol: trancada por dentro (gancho da história).
-- **Ilha (greybox, M1):** cabana a oeste do spawn, farol a nordeste com facho girando, píer ao sul com o ponto de pesca na ponta. Bordas são penhascos; cair na água leva de volta ao spawn.
-- **Mapa conceitual da ilha:** [carta ilustrada](../mapa-da-ilha.png) com o vilarejo ligando o píer, o farol e a entrada do bunker à beira-mar. As distâncias indicam o comprimento dos percursos, com o sentido da subida ou descida indicado pelas setas.
+- **Ilha:** o jogador começa no vilarejo a leste, perto da cabana e do poço. As trilhas da [carta ilustrada](../mapa-da-ilha.png) sobem da enseada do píer à vila e da vila ao farol a oeste. Uma terceira trilha desce até o bunker ao norte, cujo corredor sai no mar. Há uma casa abandonada acessível na vila. Cair na água leva de volta à vila.
+- **Neblina:** limita a visão no mundo a 25 m de dia e volta a 15 m à noite (interpola no crepúsculo, valores em `DayCycle`). À noite, surgem de 1 a 10 espíritos em pontos livres à frente do jogador, sempre além dos 15 m (dentro da neblina), visíveis pelos pares de olhos que brilham através dela voltados para ele. Cada aparição some quando o jogador chega a 15 m ou menos ou quando perde os olhos de vista, e volta em um novo ponto à frente após 4 s se houver espaço visível. Os olhos somem ao amanhecer.
 
 ## Pesca (implementado — M2)
 Lógica em `src/fishing/` (ver `architecture.md`); valores de tuning são `@export` na vara, nas espécies (`.tres`) e constantes no `reel_minigame.gd`.
@@ -20,7 +20,7 @@ Lógica em `src/fishing/` (ver `architecture.md`); valores de tuning são `@expo
 2. **Lançar:** segurar o botão esquerdo carrega a força (barra no HUD); soltar lança a boia na direção da mira. A força define a distância. Se cair em terra (ou no píer), a boia volta.
 3. **Espera:** a boia balança e dá tremidas falsas; apertar recolhe a linha sem penalidade. Com a linha na água o jogador não anda (pode olhar).
 4. **Mordida:** o peixe e o peso dele são sorteados aqui; a boia afunda e aparece "Fisgue!". Há uma janela curta para apertar; perdeu, "Escapou.".
-5. **Briga (mira + círculo + clique):** a câmera trava e o mouse passa a mover uma mira (cruz) numa área quadrada no centro da tela. Aparece um círculo. O peixe empurra a mira para longe do círculo (com vai e vem e arrancos, mais forte nas espécies fortes). Com a mira dentro, um anel laranja enche em volta do círculo até **3 s + 0,3 s por kg do peixe**; fora, o anel fica apagado e **esvazia na mesma velocidade** (não zera). Com o anel cheio e a mira dentro aparece "CLIQUE"; o **clique esquerdo** conta um puxão, e o círculo muda de lugar (anel recomeça do zero).
+5. **Briga (mira + círculo + clique):** a câmera trava e o mouse passa a mover uma mira (cruz) numa área quadrada no centro da tela. Aparece um círculo. O peixe empurra a mira para longe do círculo (com vai e vem e arrancos, mais forte nas espécies fortes). Com a mira dentro, um anel laranja enche em volta do círculo até **3 s fixos (igual para todo peixe)**; fora, o anel fica apagado e **esvazia na mesma velocidade** (não zera). Com o anel cheio e a mira dentro aparece "CLIQUE"; o **clique esquerdo** conta um puxão, e o círculo muda de lugar (anel recomeça do zero). O **tubarão** da história tem só **1 etapa** (`reel_stages` em `FishSpecies`).
    - Tensão da linha: sobe com a mira fora do círculo, desce dentro; clicar fora do círculo ou antes do anel encher dá um tranco. Tensão cheia arrebenta a linha.
    - Pescou ao completar os puxões da espécie (3 a 6, pelo `stamina`). Círculos menores nas espécies fortes.
    - HUD na briga: barra de tensão (vermelho = perigo) e segmentos de puxões no topo; o ponto de mira central some.
@@ -31,19 +31,32 @@ Lógica em `src/fishing/` (ver `architecture.md`); valores de tuning são `@expo
    - **A boia se aproxima** a cada puxão certo, deslizando até ~90% do caminho no fim. Valores no grupo "Briga" da `FishingRod`.
 6. **Captura:** mensagem com nome, peso e descrição; o sinal `fish_caught` existe, mas ainda nada guarda as capturas (diário no M4).
 
-Espécies: Tainha (comum, fácil), Robalo, Garoupa (forte, demorada), **Peixe pálido** (rara, "errada", `is_anomaly`). Ainda não dependem de hora, lugar ou dia.
+A boia também some na neblina em lançamentos longos. O aviso "Fisgue!" continua indicando a mordida.
 
-## Dias (implementado — M3)
-Lógica em `src/game/day_cycle.gd`; valores são `@export` no nó `DayCycle` do `main.tscn`.
-- **Relógio:** começa às 06:00; 1 hora do jogo = 30 s reais (06:00 → 02:00 ≈ 10 min). Para no menu de pausa. HUD no canto superior esquerdo: "Dia N  HH:MM" e o objetivo.
+Espécies: Tainha (comum, fácil), Robalo, Garoupa (forte, demorada). Não dependem de hora, lugar ou dia. O Peixe pálido foi removido (não está na história); `is_anomaly` fica para o tubarão.
+
+## Dias (implementado — M3, refeito no M4)
+Lógica em `src/game/day_cycle.gd`; etapas em `src/game/days/day_N.tres`; roteiro em `production/historia.md`.
+- **Etapas:** cada dia é uma lista de etapas cumpridas em ordem (pescar N peixes, um evento da história acontecer, ou dormir). O HUD mostra "Dia N  HH:MM" e a etapa atual; ao cumprir, a próxima aparece como mensagem.
+- **Relógio guiado pela história:** o tempo fica parado; cada etapa tem uma hora, e ao cumprir uma etapa o relógio anda rápido até a hora da seguinte (a luz muda junto). Pescar fora da etapa de pesca é livre e não conta.
 - **Luz:** amanhece 05:00–07:00 e escurece 18:00–20:00. À noite a névoa fica mais densa e escura (azulada), a luz vira um luar fraco e o céu escurece; no crepúsculo a névoa fica avermelhada. O farol brilha mais e o facho fica bem mais visível à noite.
-- **Dormir:** a cama só deixa dormir a partir das 18:00. A tela escurece, fica preta um instante e o jogador acorda às 06:00 do dia seguinte ao lado da cama, com a vara guardada.
-- **Desmaio:** acordado até 02:00, o jogador desmaia ("Você desmaiou de cansaço.") e acorda do mesmo jeito.
-- **Objetivo do dia** (provisório até o enredo do M4): Dia 1 "Pesque 2 peixes"; Dia 2 "Pesque 3 peixes"; Dia 3 "Pesque algo depois que escurecer" (capturas antes das 19:00 não contam). Cumprido → mensagem "Objetivo cumprido. Durma quando anoitecer." Dormir sem cumprir mantém o mesmo objetivo e o progresso. Depois do último: "Sem objetivo por enquanto."
-- Mensagens que chegam juntas (ex.: captura + objetivo cumprido) aparecem uma por linha.
+- **Dormir:** a cama só funciona na etapa de dormir ("Ainda não estou com sono." fora dela). A tela escurece e o jogador acorda ao lado da cama no dia seguinte, na hora da 1ª etapa, com a vara guardada.
+- **Apagar:** etapas marcadas com `ends_day` (ataques do polvo) levam direto ao dia seguinte, como dormir.
+- Sem desmaio por hora (o relógio não chega sozinho às 02:00).
+- Depois da última etapa do Dia 7 o objetivo mostra "Fim.".
+- Para testar, **F9** cumpre a etapa atual (só em build de debug); o mundo se ajusta à etapa nova.
+- **Menu de pausa (Esc):** Continuar, **Opções de jogo** (volume geral, dificuldade da pesca, lado da vara), **Debug** (só em build de debug: ir para o Dia 1–7, ganhar Lanterna/Arma/Chave/Peixe, concluir objetivo), **Salvar** (dia, etapa e opções) e Sair. O jogo salvo carrega sozinho ao abrir o jogo, no começo da etapa salva. Itens dados pelo debug valem até a próxima etapa.
 
-## História (planejado — M4)
-- Eventos de horror roteirizados por dia, ligados ao farol e às espécies "erradas"; objetivos de verdade no lugar dos provisórios.
+## História (implementado — M4, com modelos provisórios)
+Roteiro: [`historia.md`](../historia.md). Lógica: `src/story/story_director.gd`.
+- **Dia 1:** falas de chegada; pescar 2; perto da vila, passos atrás do jogador ("Tem alguém aí?"); dormir.
+- **Dia 2:** a próxima fisgada é o **tubarão** (briga forte); ele fala e fica na água na ponta do píer; pescar 1 peixe; **[E] no tubarão** entrega o peixe; dormir.
+- **Dia 3:** pegar a **lanterna** no caixote da cabana (**F** liga/desliga); pescar 2; às 21:00 o **farol apaga**, aparecem **espíritos vingativos** (modelo `espirito_maligno`) no caminho (a 10 m vão até o jogador e, a ~2 m, somem em fade out com um som de `assets/audio/spirits/`, em ordem fixa: 1º risada, 2º grito, 3º risada maligna, 4º e 5º repetem); **[E] na porta do farol**: tela preta, passos, o farol volta, susto do polvo e o jogador acorda no Dia 4.
+- **Dia 4:** a próxima fisgada é o tubarão de novo (fala da arma); perto da casa abandonada (porta fechada até aqui) a porta **abre sozinha** rangendo; **[E] na mesa**: arma com uma bala e a carta; dormir.
+- Nas aparições no píer e ao receber o peixe, o tubarão abre a boca, sustenta a abertura e fecha.
+- **Dia 5:** **[E] no alçapão** do bunker (trancado); pegar a **chave** na passarela do mar → susto do polvo; o tubarão é consumido no lugar do jogador; a lanterna se perde; acorda no Dia 6.
+- **Dia 6:** **[E] no alçapão** desce para o **labirinto** (escuro); a lanterna está logo no começo; no fim, o **antigo caseiro** com o polvo na cabeça: perto dele a **mira liga**, ele anda devagar até o jogador e o **clique esquerdo atira** (uma bala). Acertar o polvo → acorda no Dia 7. Errar (ou deixar ele chegar perto) → **final ruim** (texto na tela).
+- **Dia 7:** perto do píer o **barco** chega (buzina), o caseiro embarca; **[E] no barco** entrega a carta → **final bom** (texto na tela).
 
 ## Controles
 Todas as ações existem no Input Map (`project.godot`). Só Diário (Tab) ainda não faz nada.
@@ -57,4 +70,14 @@ Todas as ações existem no Input Map (`project.godot`). Só Diário (Tab) ainda
 | Lançar / puxar linha | Botão esquerdo (segurar) |
 | Guardar/equipar vara | Q |
 | Diário | Tab |
-| Pausa (menu: dificuldade da pesca, mão da vara, Continuar) | Esc |
+| Pausa (menu: Continuar, Opções de jogo, Debug, Salvar, Sair; Esc numa subpágina volta) | Esc |
+| Lanterna (depois de pegar) | F |
+| Cumprir etapa atual (debug) | F9 |
+
+## Áudio ambiente
+- Vento (`wind.wav`) toca em loop: volume cheio até ~8 m da costa e some até ~70 m (ver `beach_wind.gd`).
+- `static.wav` toca em loop o tempo todo como fundo (-12 dB, `ambient_loop.gd`).
+- Opções de jogo têm um segundo slider, "Volume do ambiente", que controla vento e static pelo barramento `Ambiente` (salvo no `save.cfg`).
+- Dia 3, farol apagado: `terror/whisperingleaves.wav` toca em loop de fundo e, a cada 8–20 s, um som sorteado de `assets/audio/terror/` (sussurros). Tudo some em 1 s ao entrar no farol.
+- `wood-thrush.mp3` (pássaros) toca de dia, mais forte quanto mais longe da praia (15 m mudo → 70 m cheio, `forest_birds.gd`); some à noite.
+- Dia 6: `bunker_ambience.wav` toca com fade dentro do bunker e no labirinto embaixo dele (`bunker_ambience.gd`).
