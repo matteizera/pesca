@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="Resource" path="res://src/fishing/species/tainha.tres" id="2_tainha"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_difficulty"]
 
@@ -15,6 +16,7 @@ Button/colors/font_hover_pressed_color = Color(1, 0.75, 0.3, 1)
 process_mode = 3
 layer = 3
 script = ExtResource("1_pause")
+debug_fish = ExtResource("2_tainha")
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -24,44 +26,130 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Panel" type="PanelContainer" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -86.0
-offset_right = 100.0
-offset_bottom = 86.0
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_menu")
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 6
 
-[node name="Items" type="VBoxContainer" parent="Panel/Margin"]
+[node name="MainPage" type="VBoxContainer" parent="Center/Panel/Margin"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="Panel/Margin/Items"]
+[node name="Title" type="Label" parent="Center/Panel/Margin/MainPage"]
 layout_mode = 2
 text = "PAUSADO"
 horizontal_alignment = 1
 
-[node name="DifficultyLabel" type="Label" parent="Panel/Margin/Items"]
+[node name="Resume" type="Button" parent="Center/Panel/Margin/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar"
+
+[node name="Options" type="Button" parent="Center/Panel/Margin/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opções de jogo"
+
+[node name="Debug" type="Button" parent="Center/Panel/Margin/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Debug"
+
+[node name="Save" type="Button" parent="Center/Panel/Margin/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Salvar"
+
+[node name="Quit" type="Button" parent="Center/Panel/Margin/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sair"
+
+[node name="Status" type="Label" parent="Center/Panel/Margin/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="OptionsPage" type="VBoxContainer" parent="Center/Panel/Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/OptionsPage"]
+layout_mode = 2
+text = "OPÇÕES DE JOGO"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="Center/Panel/Margin/OptionsPage"]
+layout_mode = 2
+text = "Volume dos sons"
+
+[node name="VolumeRow" type="HBoxContainer" parent="Center/Panel/Margin/OptionsPage"]
+layout_mode = 2
+
+[node name="Volume" type="HSlider" parent="Center/Panel/Margin/OptionsPage/VolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VolumeValue" type="Label" parent="Center/Panel/Margin/OptionsPage/VolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="AmbientLabel" type="Label" parent="Center/Panel/Margin/OptionsPage"]
+layout_mode = 2
+text = "Volume do ambiente (vento e static)"
+
+[node name="AmbientRow" type="HBoxContainer" parent="Center/Panel/Margin/OptionsPage"]
+layout_mode = 2
+
+[node name="Ambient" type="HSlider" parent="Center/Panel/Margin/OptionsPage/AmbientRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="AmbientValue" type="Label" parent="Center/Panel/Margin/OptionsPage/AmbientRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="DifficultyLabel" type="Label" parent="Center/Panel/Margin/OptionsPage"]
 layout_mode = 2
 text = "Dificuldade da pesca"
 
-[node name="Difficulty" type="HBoxContainer" parent="Panel/Margin/Items"]
+[node name="Difficulty" type="HBoxContainer" parent="Center/Panel/Margin/OptionsPage"]
 layout_mode = 2
 
-[node name="Normal" type="Button" parent="Panel/Margin/Items/Difficulty"]
+[node name="Normal" type="Button" parent="Center/Panel/Margin/OptionsPage/Difficulty"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -69,7 +157,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_difficulty")
 text = "Padrão"
 
-[node name="Hard" type="Button" parent="Panel/Margin/Items/Difficulty"]
+[node name="Hard" type="Button" parent="Center/Panel/Margin/OptionsPage/Difficulty"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -77,20 +165,20 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_difficulty")
 text = "Difícil"
 
-[node name="Info" type="Label" parent="Panel/Margin/Items"]
+[node name="Info" type="Label" parent="Center/Panel/Margin/OptionsPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(184, 26)
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="HandLabel" type="Label" parent="Panel/Margin/Items"]
+[node name="HandLabel" type="Label" parent="Center/Panel/Margin/OptionsPage"]
 layout_mode = 2
-text = "Mão da vara"
+text = "Lado da vara"
 
-[node name="Hand" type="HBoxContainer" parent="Panel/Margin/Items"]
+[node name="Hand" type="HBoxContainer" parent="Center/Panel/Margin/OptionsPage"]
 layout_mode = 2
 
-[node name="RightHand" type="Button" parent="Panel/Margin/Items/Hand"]
+[node name="RightHand" type="Button" parent="Center/Panel/Margin/OptionsPage/Hand"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -98,7 +186,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_hand")
 text = "Destro"
 
-[node name="LeftHand" type="Button" parent="Panel/Margin/Items/Hand"]
+[node name="LeftHand" type="Button" parent="Center/Panel/Margin/OptionsPage/Hand"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -106,7 +194,75 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_hand")
 text = "Canhoto"
 
-[node name="Resume" type="Button" parent="Panel/Margin/Items"]
+[node name="OptionsBack" type="Button" parent="Center/Panel/Margin/OptionsPage"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Continuar"
+text = "Voltar"
+
+[node name="DebugPage" type="VBoxContainer" parent="Center/Panel/Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/DebugPage"]
+layout_mode = 2
+text = "DEBUG"
+horizontal_alignment = 1
+
+[node name="DaysLabel" type="Label" parent="Center/Panel/Margin/DebugPage"]
+layout_mode = 2
+text = "Ir para o dia"
+
+[node name="Days" type="HBoxContainer" parent="Center/Panel/Margin/DebugPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ItemsLabel" type="Label" parent="Center/Panel/Margin/DebugPage"]
+layout_mode = 2
+text = "Ganhar item"
+
+[node name="Items" type="GridContainer" parent="Center/Panel/Margin/DebugPage"]
+layout_mode = 2
+columns = 2
+
+[node name="Lantern" type="Button" parent="Center/Panel/Margin/DebugPage/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Lanterna"
+
+[node name="Gun" type="Button" parent="Center/Panel/Margin/DebugPage/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Arma"
+
+[node name="Key" type="Button" parent="Center/Panel/Margin/DebugPage/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Chave"
+
+[node name="Fish" type="Button" parent="Center/Panel/Margin/DebugPage/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Peixe"
+
+[node name="Objective" type="Label" parent="Center/Panel/Margin/DebugPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(184, 26)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="CompleteStep" type="Button" parent="Center/Panel/Margin/DebugPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Concluir objetivo"
+
+[node name="DebugBack" type="Button" parent="Center/Panel/Margin/DebugPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar"

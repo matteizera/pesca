@@ -1,3 +1,4 @@
+class_name Hud
 extends CanvasLayer
 ## HUD mínimo: mira, texto do que está na mira, mensagens curtas, relógio/objetivo do dia
 ## e o escurecer da tela ao dormir.
@@ -57,6 +58,18 @@ func _on_message_shown(text: String) -> void:
 	_message.text = _message.text + "\n" + text if merge else text
 	_last_message_msec = now
 	_message_timer.start(message_duration)
+
+
+## Mostra uma mensagem por um tempo definido (falas e cartas da história).
+func show_message(text: String, seconds: float) -> void:
+	_message.text = text
+	_last_message_msec = Time.get_ticks_msec()
+	_message_timer.start(seconds)
+
+
+## Escurece (1) ou clareia (0) a tela.
+func fade(alpha: float, seconds: float) -> void:
+	_fade_to(alpha, seconds)
 
 
 func _fade_to(alpha: float, seconds: float) -> void:
